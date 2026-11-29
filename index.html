@@ -397,10 +397,67 @@
   .th-cap .th-title{color:#c9c9cf;text-transform:none;letter-spacing:.12em}
   .side p.how{font-size:12.5px;color:var(--muted);letter-spacing:.03em;padding-left:12px;border-left:1px solid var(--line)}
   .vlabel b{font-size:calc(var(--fs) * 1.2)}
+  /* Cover: a photo with her name, wiped away by a makeup-brush stroke */
+  #cover{position:fixed;inset:0;z-index:300;cursor:pointer}
+  #cover svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .cv-stroke{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.62,.04,.3,1)}
+  #cover.go .cv-stroke{stroke-dashoffset:0}
+  .cv-text{position:absolute;left:clamp(24px,6vw,90px);bottom:clamp(56px,11vh,120px);color:#fff;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1);text-shadow:0 2px 20px rgba(0,0,0,.28)}
+  #cover.in .cv-text{opacity:1;transform:none}
+  #cover.go .cv-text{opacity:0;transition:opacity .35s ease}
+  .cv-name{font-family:var(--serif);font-size:clamp(42px,7.5vw,104px);letter-spacing:.06em;line-height:1}
+  .cv-role{margin-top:16px;font-size:clamp(11px,1.2vw,14px);letter-spacing:.34em;text-transform:uppercase}
+  .cv-ja{margin-top:10px;font-size:12px;letter-spacing:.32em;opacity:.88}
+  .cv-skip{position:absolute;right:18px;bottom:18px;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;padding:8px 14px;cursor:pointer;transition:opacity .3s}
+  #cover.go .cv-skip{opacity:0}
+  #cover.out{opacity:0;transition:opacity .35s ease}
 </style>
 <script>(function(){var l='ja';try{l=localStorage.getItem('lang')==='en'?'en':'ja'}catch(e){}document.documentElement.lang=l})();window.wheelNav=function(el,isOpen,go){var acc=0,lock=0;el.addEventListener('wheel',function(e){if(!isOpen())return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=performance.now();if(now<lock){acc=0;return;}acc+=e.deltaX;if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0;lock=now+650;}},{passive:false});};window.T=function(j,e){return document.documentElement.lang==='en'?e:j};</script>
 </head>
 <body>
+<script>
+(function () {
+  var seen = false; try { seen = sessionStorage.getItem('cover') === '1'; } catch (e) {}
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SRC = 'images/6C85B05C-187B-4063-AE85-9AB5B70C785B.jpg', IW = 1179, IH = 1569, FX = 0.5, FY = 0.38;
+  var W = innerWidth, H = innerHeight;
+  var c = document.createElement('div'); c.id = 'cover'; c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><defs>'
+    + '<filter id="cvRough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="' + Math.round(H * 0.05) + '"/></filter>'
+    + '<mask id="cvMask" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><rect width="' + W + '" height="' + H + '" fill="#fff"/><path class="cv-stroke" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" pathLength="1" filter="url(#cvRough)"/></mask>'
+    + '<linearGradient id="cvShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs>'
+    + '<g mask="url(#cvMask)"><rect width="' + W + '" height="' + H + '" fill="#e9e6e1"/><image class="cv-img"/><rect width="' + W + '" height="' + H + '" fill="url(#cvShade)"/></g></svg>'
+    + '<div class="cv-text"><div class="cv-name">SATOMI IIDA</div><div class="cv-role">Hair &amp; Makeup Artist</div><div class="cv-ja">飯田さとみ</div></div>'
+    + '<button class="cv-skip" type="button">Skip</button>';
+  var s = Math.max(W / IW, H / IH), iw = IW * s, ih = IH * s;
+  var img = c.querySelector('.cv-img');
+  img.setAttribute('width', iw); img.setAttribute('height', ih);
+  img.setAttribute('x', Math.min(0, Math.max(W - iw, W / 2 - iw * FX)));
+  img.setAttribute('y', Math.min(0, Math.max(H - ih, H / 2 - ih * FY)));
+  img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', SRC); img.setAttribute('href', SRC);
+  var L = -0.2 * W, Rr = 1.2 * W, p = c.querySelector('.cv-stroke');
+  p.setAttribute('d', 'M' + L + ',' + H * 0.1 + ' L' + Rr + ',' + H * 0.2 + ' L' + L + ',' + H * 0.48 + ' L' + Rr + ',' + H * 0.6 + ' L' + L + ',' + H * 0.88 + ' L' + Rr + ',' + H * 1.02);
+  p.setAttribute('stroke-width', H * 0.44);
+  document.body.insertBefore(c, document.body.firstChild);
+  var root = document.documentElement; root.style.overflow = 'hidden';
+  var done = false, t1 = 0, t2 = 0;
+  function finish(fast) {
+    if (done) return; done = true; clearTimeout(t1); clearTimeout(t2);
+    try { sessionStorage.setItem('cover', '1'); } catch (e) {}
+    var end = function () { c.remove(); root.style.overflow = ''; };
+    if (fast) { c.classList.add('out'); setTimeout(end, 360); } else end();
+  }
+  function start() {
+    requestAnimationFrame(function () { c.classList.add('in'); });
+    t1 = setTimeout(function () { c.classList.add('go'); }, 1500);
+    t2 = setTimeout(function () { finish(false); }, 2850);
+  }
+  var pre = new Image(), started = false, go = function () { if (!started) { started = true; start(); } };
+  pre.onload = go; pre.onerror = go; pre.src = SRC; setTimeout(go, 1600);
+  c.addEventListener('click', function () { finish(true); });
+  addEventListener('keydown', function () { finish(true); }, { once: true });
+})();
+</script>
 
 <header>
   <div class="bar">
