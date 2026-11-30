@@ -417,8 +417,8 @@
 <body>
 <script>
 (function () {
-  var seen = false; try { seen = sessionStorage.getItem('cover') === '1'; } catch (e) {}
-  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Shown on every page load (switching JP/EN does not reload the page, so it never replays then)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var SRC = 'images/6C85B05C-187B-4063-AE85-9AB5B70C785B.jpg', IW = 1179, IH = 1569, FX = 0.5, FY = 0.38;
   var W = innerWidth, H = innerHeight;
   var c = document.createElement('div'); c.id = 'cover'; c.setAttribute('aria-hidden', 'true');
