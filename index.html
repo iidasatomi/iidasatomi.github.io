@@ -1032,9 +1032,9 @@
     };
     let prot = new DOMMatrix().rotateSelf(-90, 0, 0), pvx = 0, pvy = 0, pdrag = false, pmoved = 0, plx = 0, ply = 0, pidle = 0;
     // Muted autoplay on whichever face is turned toward the viewer (max two players at once)
-    let adx = 0.8, ady = 0.8, tdx = 0.8, tdy = 0.8, nextDir = 0, pseen = false;
+    let adx = 2.4, ady = 2.4, tdx = 2.4, tdy = 2.4, nextDir = 0, pseen = false;
     const steer = now => {
-      if (now > nextDir) { const ang = ((Math.floor(Math.random() * 4) * 90 + 45 + (Math.random() - 0.5) * 40) * Math.PI) / 180; tdx = Math.cos(ang) * 0.8; tdy = Math.sin(ang) * 0.8; nextDir = now + 3000 + Math.random() * 2500; }
+      if (now > nextDir) { const ang = ((Math.floor(Math.random() * 4) * 90 + 45 + (Math.random() - 0.5) * 40) * Math.PI) / 180; tdx = Math.cos(ang) * 2.4; tdy = Math.sin(ang) * 2.4; nextDir = now + 3000 + Math.random() * 2500; }
       adx += (tdx - adx) * 0.02; ady += (tdy - ady) * 0.02;
     };
     let pframe = 0, pvis = false, front = -1, frontAt = 0; const live = new Map();
@@ -1081,7 +1081,7 @@
       const now = performance.now();
       if (!pdrag) { if (Math.abs(pvx) + Math.abs(pvy) > 0.02) { pturn(pvx, pvy); pvx *= 0.95; pvy *= 0.95; } else if (!still && pseen && now - pidle > 2500) { steer(now);
         // keep the apex pointing up; if it does flip, move twice as fast and right itself sooner
-        const u = prot.transformPoint(new DOMPoint(0, -1, 0, 0)), flip = u.y > 0.2, sp = flip ? 2 : 1, kk = flip ? 1.6 : 0.8;
+        const u = prot.transformPoint(new DOMPoint(0, -1, 0, 0)), flip = u.y > 0.2, sp = flip ? 2 : 1, kk = flip ? 4 : 2;
         pturn(adx * sp, ady * sp);
         prot = new DOMMatrix().rotateAxisAngleSelf(0, 0, 1, -u.x * kk).rotateAxisAngleSelf(1, 0, 0, (u.z - 0.3) * kk).multiply(prot); } }
       pb.style.transform = prot.toString();
