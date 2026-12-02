@@ -415,6 +415,10 @@
   .cv-skip{position:absolute;right:18px;bottom:18px;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;font-family:var(--sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;padding:8px 14px;cursor:pointer;transition:opacity .3s}
   #cover.go .cv-skip{opacity:0}
   #cover.out{opacity:0;transition:opacity .35s ease}
+  .sw-name{white-space:pre-line;line-height:1.45}
+  .sw-type .sw-n{margin-left:14px}
+  .sw-hint{margin-top:10px;font-size:10px;letter-spacing:.14em;color:var(--muted);opacity:.85}
+  .subwy{cursor:grab}
 </style>
 <script>(function(){var l='ja';try{l=localStorage.getItem('lang')==='en'?'en':'ja'}catch(e){}document.documentElement.lang=l})();window.wheelNav=function(el,isOpen,go){var acc=0,lock=0;el.addEventListener('wheel',function(e){if(!isOpen())return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=performance.now();if(now<lock){acc=0;return;}acc+=e.deltaX;if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0;lock=now+650;}},{passive:false});};window.T=function(j,e){return document.documentElement.lang==='en'?e:j};</script>
 </head>
@@ -515,8 +519,8 @@
         <h2>Commercial &amp;<br>Advertising</h2>
         <p class="l-ja">Sony、Honda、KDDI、アメリカン・エキスプレスなどの広告・CM、アーティストや俳優のヘアメイク。</p>
         <p class="l-en">Campaigns and TV commercials for brands including Sony, Honda, KDDI and American Express, plus artists, actors and talent.</p>
-        <p class="l-ja how">スーツケースの写真をタップすると、テレビ画面で作品を順番にご覧いただけます。後ろのホンダの広告をタップすると、駅の広告ボードで大きく表示されます。</p>
-        <p class="l-en how">Tap a photo on the suitcases to watch the work play on a TV screen. Tap the Honda ad behind them to see it on a station billboard.</p>
+        <p class="l-ja how">スーツケースの写真をタップすると、テレビ画面で作品を順番にご覧いただけます。後ろのホンダの広告をタップすると、駅の広告ボードで大きく表示され、左右にスワイプすると他の広告やCMもご覧いただけます。</p>
+        <p class="l-en how">Tap a photo on the suitcases to watch the work play on a TV screen. Tap the Honda ad behind them to see it on a station billboard, then swipe for more ads.</p>
         <div class="links"><a class="caps u" href="#cm">View commercial films</a></div>
       </div></div>
       <div class="orb-wrap reveal">
@@ -1160,7 +1164,7 @@
 </script>
 <script>
 (() => {
-  const META = {
+  const META = window.TV_META = {
     'Gatsby': ['ギャツビー　PROJECT THE WAY', 'GATSBY  Project THE WAY', 'ad', [.035, .03, .035, .03]],
     'Honda': ['ホンダ　プレリュード', 'Honda Prelude', 'ad', [0, 0, 0, 0]],
     'Komatsu': ['コマツ', 'Komatsu', 'cm', [.14, .015, .18, 0]],
@@ -1454,20 +1458,60 @@
     + '<div class="sw-frame"><button class="sw-close caps" aria-label="Close">Close ✕</button><div class="sw-ad"><img alt="Honda Prelude advertising, hair and makeup by Satomi Iida"></div>'
     + '<div class="sw-cap"><div class="sw-name"><span class="l-ja">ホンダ　プレリュード</span><span class="l-en">Honda Prelude</span></div><div class="sw-type caps"><span class="l-ja">広告</span><span class="l-en">Advertising</span></div></div></div>';
   document.body.appendChild(ov);
-  const img = ov.querySelector('.sw-ad img');
+  // Station billboard: Honda first, then swipe through the other ads and commercial stills
+  const ad = ov.querySelector('.sw-ad'), img = ad.querySelector('img'), frame = ov.querySelector('.sw-frame');
+  const nameEl = ov.querySelector('.sw-name'), typeEl = ov.querySelector('.sw-type');
+  ov.querySelector('.sw-cap').insertAdjacentHTML('beforeend', '<div class="sw-hint caps"><span class="l-ja">左右にスワイプで他の広告へ　下にスワイプで戻る</span><span class="l-en">Swipe sideways for more, down to close</span></div>');
+  const BASE = 'https://silverfoxpro.com/wp-content/uploads/2026/08/', MT = window.TV_META || {};
+  const ADS = [
+    { src: BASE + 'Satomi-Iida-Honda-Prelude.jpg', w: 1239, h: 875, ja: 'ホンダ　プレリュード', en: 'Honda Prelude', ad: true },
+    { src: BASE + 'Satomi-IIDA0003.jpg', crop: [45, 30, 1410, 784], ja: 'ギャツビー　PROJECT THE WAY', en: 'GATSBY  Project THE WAY', ad: true }
+  ];
+  (typeof CROPS !== 'undefined' ? CROPS : []).forEach(([file, name, x, y, w, hh]) => {
+    const mm = MT[name] || ['', '', 'cm', [0, 0, 0, 0]], [t, rr, b, l] = mm[3];
+    ADS.push({ src: BASE + file + '.jpg', crop: [x + w * l, y + hh * t, w * (1 - l - rr), hh * (1 - t - b)], ja: mm[0], en: mm[1], ad: mm[2] !== 'cm' });
+  });
+  let k = 0, busy = false;
+  const dims = it => it.crop ? [it.crop[2], it.crop[3]] : [it.w, it.h];
   const size = () => {
-    const H = innerHeight, top = H * 0.07, bottom = H * 0.84, cap = 84;
-    const pw = Math.min(innerWidth * 0.86, 980, (bottom - top - cap - 70) * 1239 / 875), ph = pw * 875 / 1239;
+    const it = ADS[k], [w, hh] = dims(it), H = innerHeight, top = H * 0.07, bottom = H * 0.84, cap = 110;
+    const pw = Math.min(innerWidth * 0.86, 980, it.crop ? w * 1.15 : 980, (bottom - top - cap - 60) * w / hh), ph = pw * hh / w;
     const py = top + Math.max(40, (bottom - top - ph - cap) / 2);
     ov.style.setProperty('--pw', pw + 'px'); ov.style.setProperty('--py', py + 'px'); ov.style.setProperty('--gy', ((py + ph / 2) / H * 100) + '%');
+    ad.style.aspectRatio = w + ' / ' + hh;
   };
-  window.openPoster = src => { img.src = src; size(); ov.classList.add('open'); document.body.style.overflow = 'hidden'; requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('show'))); };
+  const render = () => {
+    const it = ADS[k];
+    if (it.crop) { const [cx, cy, cw, ch] = it.crop; img.style.cssText = 'inset:auto;max-width:none;height:auto;object-fit:initial;width:' + (1500 / cw * 100) + '%;left:' + (-cx / cw * 100) + '%;top:' + (-cy / ch * 100) + '%'; }
+    else img.style.cssText = '';
+    img.src = it.src; img.alt = (it.en || 'Commercial') + ', hair and makeup by Satomi Iida';
+    nameEl.innerHTML = '<span class="l-ja"></span><span class="l-en"></span>';
+    nameEl.querySelector('.l-ja').textContent = it.ja || 'TV CM'; nameEl.querySelector('.l-en').textContent = it.en || 'TV Commercial';
+    typeEl.innerHTML = it.ad ? '<span class="l-ja">広告</span><span class="l-en">Advertising</span>' : '<span class="l-ja">TV CM</span><span class="l-en">TV Commercial</span>';
+    typeEl.insertAdjacentHTML('beforeend', '<span class="sw-n">' + String(k + 1).padStart(2, '0') + ' / ' + String(ADS.length).padStart(2, '0') + '</span>');
+    size();
+  };
+  window.openPoster = src => { k = Math.max(0, ADS.findIndex(a => a.src === src)); render(); ov.classList.add('open'); document.body.style.overflow = 'hidden'; requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('show'))); };
   const close = () => { ov.classList.remove('show'); document.body.style.overflow = ''; setTimeout(() => ov.classList.remove('open'), 300); };
+  const go = d => {
+    if (busy) return; busy = true;
+    frame.style.transition = 'opacity .22s ease, transform .22s ease'; frame.style.opacity = '0'; frame.style.transform = 'translateX(' + (-d * 50) + 'px)';
+    setTimeout(() => {
+      k = (k + d + ADS.length) % ADS.length; render();
+      frame.style.transition = 'none'; frame.style.transform = 'translateX(' + (d * 50) + 'px)'; frame.offsetWidth;
+      frame.style.transition = 'opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1)'; frame.style.opacity = '1'; frame.style.transform = 'none';
+      setTimeout(() => { frame.style.transition = frame.style.opacity = frame.style.transform = ''; busy = false; }, 380);
+    }, 230);
+  };
   ov.querySelector('.sw-close').addEventListener('click', close);
   let sy = 0, sx = 0, dn = false;
   ov.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; dn = true; sx = e.clientX; sy = e.clientY; });
-  ov.addEventListener('pointerup', e => { if (!dn) return; dn = false; const dy = e.clientY - sy; if (dy > 90 && dy > Math.abs(e.clientX - sx)) close(); });
-  document.addEventListener('keydown', e => { if (ov.classList.contains('open') && e.key === 'Escape') close(); });
+  ov.addEventListener('pointerup', e => {
+    if (!dn) return; dn = false; const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (dy > 90 && dy > Math.abs(dx)) close(); else if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+  });
+  if (window.wheelNav) wheelNav(ov, () => ov.classList.contains('open'), go);
+  document.addEventListener('keydown', e => { if (!ov.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
   addEventListener('resize', () => ov.classList.contains('open') && size());
 })();
 </script>
