@@ -970,7 +970,7 @@
     const tick = () => {
       if (!dragging) {
         if (Math.abs(vx) + Math.abs(vy) > 0.02) { turn(vx, vy); vx *= 0.95; vy *= 0.95; }
-        else if (!still && performance.now() - idleAt > 2500) turn(1.39, 0);
+        else if (!still && performance.now() - idleAt > 2500) turn(1.11, 0);
       }
       render();
       requestAnimationFrame(tick);
@@ -1036,9 +1036,9 @@
     };
     let prot = new DOMMatrix().rotateSelf(-90, 0, 0), pvx = 0, pvy = 0, pdrag = false, pmoved = 0, plx = 0, ply = 0, pidle = 0;
     // Muted autoplay on whichever face is turned toward the viewer (max two players at once)
-    let adx = 2.4, ady = 2.4, tdx = 2.4, tdy = 2.4, nextDir = 0, pseen = false;
+    let adx = 1.92, ady = 1.92, tdx = 1.92, tdy = 1.92, nextDir = 0, pseen = false;
     const steer = now => {
-      if (now > nextDir) { const ang = ((Math.floor(Math.random() * 4) * 90 + 45 + (Math.random() - 0.5) * 40) * Math.PI) / 180; tdx = Math.cos(ang) * 2.4; tdy = Math.sin(ang) * 2.4; nextDir = now + 3000 + Math.random() * 2500; }
+      if (now > nextDir) { const ang = ((Math.floor(Math.random() * 4) * 90 + 45 + (Math.random() - 0.5) * 40) * Math.PI) / 180; tdx = Math.cos(ang) * 1.92; tdy = Math.sin(ang) * 1.92; nextDir = now + 3000 + Math.random() * 2500; }
       adx += (tdx - adx) * 0.02; ady += (tdy - ady) * 0.02;
     };
     let pframe = 0, pvis = false, front = -1, frontAt = 0; const live = new Map();
