@@ -999,8 +999,8 @@
   // Video shapes: music videos on a pyramid, commercials on a three-sided billboard
   (() => {
     const thumb = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-    const MV = ['BSrQBW4zAo8', 'df_7ABanC1o', 'JSM261gzAxU', 'o0U_YcL3lZg', 'Lo8lo-WswYQ'].map((v, i) => ({ video: v, src: thumb(v), alt: 'Music video ' + (i + 1) + ', hair and makeup by Satomi Iida', dataset: {} }));
-    [['AislE', 'ユアヒロイン'], ['AislE', 'Category'], ['AislE', 'ただいる'], ['n.SSign', 'NEW STAR'], ['Kylie', 'SATURDAY feat. CaTEye']].forEach(([artist, song], i) => { MV[i].artist = artist; MV[i].song = song; MV[i].alt = artist + ' "' + song + '" music video, hair and makeup by Satomi Iida'; });
+    const MV = ['BSrQBW4zAo8', 'Lo8lo-WswYQ', 'df_7ABanC1o', 'o0U_YcL3lZg', 'JSM261gzAxU'].map((v, i) => ({ video: v, src: thumb(v), alt: 'Music video ' + (i + 1) + ', hair and makeup by Satomi Iida', dataset: {} }));
+    [['AislE', 'ユアヒロイン'], ['Kylie', 'SATURDAY feat. CaTEye'], ['AislE', 'Category'], ['n.SSign', 'NEW STAR'], ['AislE', 'ただいる']].forEach(([artist, song], i) => { MV[i].artist = artist; MV[i].song = song; MV[i].alt = artist + ' "' + song + '" music video, hair and makeup by Satomi Iida'; });
     const CM = ['1vuD1j3YTRk', 'W2rTQXZ_vak', 'AgbpQeyN5MM'].map((v, i) => ({ video: v, src: thumb(v), alt: 'Commercial film ' + (i + 1) + ', hair and makeup by Satomi Iida', dataset: {} }));
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const open = (items, i) => { set = items; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; };
