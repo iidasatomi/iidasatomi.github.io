@@ -213,7 +213,7 @@
   /* Turning boxes (Credits, Training): swipe to turn */
   .cstage{position:relative;max-width:560px;margin:40px auto 0;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
   #training .cstage{margin-top:0}
-  .cbox{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+  .cbox{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 2.1s cubic-bezier(.45,.05,.25,1)}
   .cbox.dragging{transition:none}
   .cpanel{position:absolute;inset:0;background:#f4f3f0;border:1px solid rgba(0,0,0,.06);padding:30px 34px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .cpanel .show-line{margin-top:0;padding-top:0;border-top:0}
@@ -1136,7 +1136,7 @@
     size();
     // Turn one face every few seconds so it is clear the box rotates
     let timer = 0, vis = false;
-    const autoNext = () => { clearTimeout(timer); timer = setTimeout(() => { if (vis && !drag && !document.hidden) { cur += 1; render(); } autoNext(); }, 3200); };
+    const autoNext = () => { clearTimeout(timer); timer = setTimeout(() => { if (vis && !drag && !document.hidden) { cur += 1; render(); } autoNext(); }, 9600); };
     new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; }), { threshold: 0.3 }).observe(stage);
     if (window.wheelNav) wheelNav(stage, () => true, d => { cur += d; render(); autoNext(); });
     autoNext();
