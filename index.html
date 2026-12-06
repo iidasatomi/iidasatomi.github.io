@@ -405,7 +405,7 @@
   .vlabel b{font-size:calc(var(--fs) * 1.2)}
   /* Cover: a photo with her name, wiped away by a makeup-brush stroke */
   #cover{position:fixed;inset:0;z-index:300;cursor:pointer}
-  #cover svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .cv-stroke{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.62,.04,.3,1)}
   #cover.go .cv-stroke{stroke-dashoffset:0}
   .cv-text{position:absolute;left:clamp(24px,6vw,90px);bottom:clamp(56px,11vh,120px);color:#fff;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1);text-shadow:0 2px 20px rgba(0,0,0,.28)}
@@ -430,40 +430,67 @@
   // Shown on every page load (switching JP/EN does not reload the page, so it never replays then)
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var SRC = 'images/6C85B05C-187B-4063-AE85-9AB5B70C785B.jpg', IW = 1179, IH = 1569, FX = 0.5, FY = 0.38;
-  var W = innerWidth, H = innerHeight;
+  var W = innerWidth, H = innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
   var c = document.createElement('div'); c.id = 'cover'; c.setAttribute('aria-hidden', 'true');
-  c.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><defs>'
-    + '<filter id="cvRough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="' + Math.round(H * 0.05) + '"/></filter>'
-    + '<mask id="cvMask" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><rect width="' + W + '" height="' + H + '" fill="#fff"/><path class="cv-stroke" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" pathLength="1" filter="url(#cvRough)"/></mask>'
-    + '<linearGradient id="cvShade" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs>'
-    + '<g mask="url(#cvMask)"><rect width="' + W + '" height="' + H + '" fill="#e9e6e1"/><image class="cv-img"/><rect width="' + W + '" height="' + H + '" fill="url(#cvShade)"/></g></svg>'
+  c.innerHTML = '<canvas></canvas>'
     + '<div class="cv-text"><div class="cv-name">SATOMI IIDA</div><div class="cv-role">Hair &amp; Makeup Artist</div><div class="cv-ja">飯田さとみ</div></div>'
     + '<button class="cv-skip" type="button">Skip</button>';
-  var s = Math.max(W / IW, H / IH), iw = IW * s, ih = IH * s;
-  var img = c.querySelector('.cv-img');
-  img.setAttribute('width', iw); img.setAttribute('height', ih);
-  img.setAttribute('x', Math.min(0, Math.max(W - iw, W / 2 - iw * FX)));
-  img.setAttribute('y', Math.min(0, Math.max(H - ih, H / 2 - ih * FY)));
-  img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', SRC); img.setAttribute('href', SRC);
-  var L = -0.2 * W, Rr = 1.2 * W, p = c.querySelector('.cv-stroke');
-  p.setAttribute('d', 'M' + L + ',' + H * 0.1 + ' L' + Rr + ',' + H * 0.2 + ' L' + L + ',' + H * 0.48 + ' L' + Rr + ',' + H * 0.6 + ' L' + L + ',' + H * 0.88 + ' L' + Rr + ',' + H * 1.02);
-  p.setAttribute('stroke-width', H * 0.44);
+  var cv = c.querySelector('canvas'); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  var g = cv.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  g.fillStyle = '#e9e6e1'; g.fillRect(0, 0, W, H);
+  var pre = new Image(), wiping = false;
+  function paint() {
+    if (wiping || !pre.naturalWidth) return;
+    var s = Math.max(W / IW, H / IH), iw = IW * s, ih = IH * s;
+    g.drawImage(pre, Math.min(0, Math.max(W - iw, W / 2 - iw * FX)), Math.min(0, Math.max(H - ih, H / 2 - ih * FY)), iw, ih);
+    var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0.4, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.5)');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  }
+  // Zigzag brush path: one wide stroke plus ragged "bristles" that trail behind it (canvas, so it stays smooth on big screens)
+  var L = -0.2 * W, R = 1.2 * W, P = [[L, H * 0.1], [R, H * 0.2], [L, H * 0.48], [R, H * 0.6], [L, H * 0.88], [R, H * 1.02]];
+  var S = [], tot = 0;
+  for (var i = 1; i < P.length; i++) { var dx = P[i][0] - P[i - 1][0], dy = P[i][1] - P[i - 1][1], len = Math.hypot(dx, dy); S.push({ a: P[i - 1], dx: dx / len, dy: dy / len, nx: -dy / len, ny: dx / len, s: tot, len: len }); tot += len; }
+  var SW = H * 0.44, B = [{ o: 0, w: SW * 0.86, lag: 0 }], maxLag = 0;
+  for (var k = 0; k < 40; k++) { var o = (Math.random() * 2 - 1) * SW * 0.6, lag = Math.abs(o) / (SW * 0.6) * Math.random() * tot * 0.07; B.push({ o: o, w: SW * (0.025 + Math.random() * 0.07), lag: lag }); maxLag = Math.max(maxLag, lag); }
+  function seg(b, d0, d1) {
+    d0 = Math.max(0, d0); d1 = Math.min(tot, d1); if (d1 <= d0) return;
+    g.lineWidth = b.w; g.beginPath();
+    for (var j = 0; j < S.length; j++) {
+      var q = S[j], u0 = Math.max(d0, q.s), u1 = Math.min(d1, q.s + q.len); if (u1 <= u0) continue;
+      var ox = q.nx * b.o, oy = q.ny * b.o;
+      g.moveTo(q.a[0] + q.dx * (u0 - q.s) + ox, q.a[1] + q.dy * (u0 - q.s) + oy);
+      g.lineTo(q.a[0] + q.dx * (u1 - q.s) + ox, q.a[1] + q.dy * (u1 - q.s) + oy);
+    }
+    g.stroke();
+  }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   document.body.insertBefore(c, document.body.firstChild);
   var root = document.documentElement; root.style.overflow = 'hidden';
   var done = false, t1 = 0, t2 = 0;
   function finish(fast) {
     if (done) return; done = true; clearTimeout(t1); clearTimeout(t2);
-    try { sessionStorage.setItem('cover', '1'); } catch (e) {}
     var end = function () { c.remove(); root.style.overflow = ''; };
     if (fast) { c.classList.add('out'); setTimeout(end, 360); } else end();
   }
+  function wipe() {
+    wiping = true; c.classList.add('go');
+    g.globalCompositeOperation = 'destination-out'; g.lineCap = 'round'; g.strokeStyle = '#000';
+    var t0 = performance.now(), DUR = 1300, prev = 0;
+    (function frame(now) {
+      if (done) return;
+      var t = Math.min(1, (now - t0) / DUR), cur = ease(t) * (tot + maxLag);
+      for (var n = 0; n < B.length; n++) seg(B[n], prev - B[n].lag - 2, cur - B[n].lag);
+      prev = cur;
+      if (t < 1) requestAnimationFrame(frame); else { g.clearRect(0, 0, W, H); setTimeout(function () { finish(false); }, 60); }
+    })(t0);
+  }
   function start() {
     requestAnimationFrame(function () { c.classList.add('in'); });
-    t1 = setTimeout(function () { c.classList.add('go'); }, 1500);
-    t2 = setTimeout(function () { finish(false); }, 2850);
+    t1 = setTimeout(wipe, 1500);
+    t2 = setTimeout(function () { finish(false); }, 4500);
   }
-  var pre = new Image(), started = false, go = function () { if (!started) { started = true; start(); } };
-  pre.onload = go; pre.onerror = go; pre.src = SRC; setTimeout(go, 1600);
+  var started = false, go = function () { if (!started) { started = true; start(); } };
+  pre.onload = function () { paint(); go(); }; pre.onerror = go; pre.src = SRC; setTimeout(go, 1600);
   c.addEventListener('click', function () { finish(true); });
   addEventListener('keydown', function () { finish(true); }, { once: true });
 })();
@@ -653,7 +680,7 @@
     <a class="caps" href="#about">About</a>
     <a class="caps" href="https://www.instagram.com/______iis/" target="_blank" rel="noopener">Instagram</a>
   </nav>
-  <div>© <span id="yr">2026</span> 飯田さとみ Satomi Iida<a class="site-credit" href="https://silverfoxpro.com/web-design/" target="_blank" rel="noopener">Website by Silver Fox Production ATL</a></div>
+  <div>© <span id="yr">2026</span> 飯田さとみ Satomi Iida<a class="site-credit" href="https://silverfoxpro.com/jap/" target="_blank" rel="noopener">Website designed &amp; developed by Silver Fox Production ATL, Inc.</a></div>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
