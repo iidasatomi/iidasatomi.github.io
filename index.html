@@ -16,6 +16,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://satomi-iida.com/">
+<link rel="alternate" hreflang="ja" href="https://satomi-iida.com/">
+<link rel="alternate" hreflang="en" href="https://satomi-iida.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://satomi-iida.com/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="飯田さとみ Satomi Iida">
 <meta property="og:locale" content="ja_JP">
@@ -36,7 +39,7 @@
   "address": {"@type": "PostalAddress", "addressLocality": "Tokyo", "addressCountry": "JP"},
   "areaServed": ["Tokyo", "Japan", "Worldwide"],
   "knowsAbout": ["Hair and Makeup", "ヘアメイク", "Makeup", "Commercial", "Television", "Music Video", "Fashion", "Editorial", "Fashion Show", "企業ヘアメイク研修", "ヘアメイク講習", "メイクレッスン", "Corporate Hair and Makeup Training"],
-  "sameAs": ["https://www.instagram.com/______iis/", "https://silverfoxpro.com/ourteam/iida-satomi/"]
+  "sameAs": ["https://www.instagram.com/______iis/", "https://silverfoxpro.com/ourteam/iida-satomi/", "https://silverfoxpro.com/jap/ourteam/iida-satomi/", "https://corecreative.jp/satomi-iida", "https://modshairmariage.jp/artist/278", "https://satomi-iida.com/en/"]
 }
 </script>
 <meta property="og:image" content="https://satomi-iida.com/images/og-orb.jpg">
@@ -429,7 +432,7 @@
 (function () {
   // Shown on every page load (switching JP/EN does not reload the page, so it never replays then)
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var SRC = 'images/6C85B05C-187B-4063-AE85-9AB5B70C785B.jpg', IW = 1179, IH = 1569, FX = 0.5, FY = 0.38;
+  var SRC = 'images/iida-satomi-hairmake-beauty-01.jpg', IW = 1179, IH = 1569, FX = 0.5, FY = 0.38;
   var W = innerWidth, H = innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
   var c = document.createElement('div'); c.id = 'cover'; c.setAttribute('aria-hidden', 'true');
   c.innerHTML = '<canvas></canvas>'
@@ -634,7 +637,7 @@
       <p class="l-en">Her experience ranges from major commercial campaigns and television productions to artists, actors, athletes and corporate shoots. She approaches each project with an understanding of the person, the camera and the production. For larger shoots, she can coordinate additional hair and makeup artists. She also works on fashion shows and leads hair and makeup training for companies.</p>
       <p class="l-en">Available for productions in Tokyo, across Japan and internationally.</p>
     </div>
-    <div class="img"><img loading="lazy" src="images/62A168BF-D196-47E1-9E0D-2A70005C9ADB.jpg" alt="飯田さとみ Satomi Iida, freelance hair and makeup artist"></div>
+    <div class="img"><img loading="lazy" src="images/iida-satomi-hairmake-artist-profile.jpg" alt="ヘアメイクアーティスト 飯田さとみ（いいださとみ）Satomi Iida, freelance hair and makeup artist in Tokyo"></div>
   </section>
 
   <!-- Contact -->
@@ -678,6 +681,13 @@
   <nav>
     <a class="caps" href="#portfolio">Portfolio</a>
     <a class="caps" href="#about">About</a>
+    <a class="caps" href="/works/commercial/"><span class="l-ja">CM・広告</span><span class="l-en">Commercial</span></a>
+    <a class="caps" href="/works/music-video/"><span class="l-ja">MV</span><span class="l-en">Music Video</span></a>
+    <a class="caps" href="/works/fashion-editorial/"><span class="l-ja">ファッション</span><span class="l-en">Fashion</span></a>
+    <a class="caps" href="/about/"><span class="l-ja">プロフィール</span><span class="l-en">Profile</span></a>
+    <a class="caps" href="/training/"><span class="l-ja">研修</span><span class="l-en">Training</span></a>
+    <a class="caps" href="/faq/"><span class="l-ja">ご依頼・FAQ</span><span class="l-en">FAQ</span></a>
+    <a class="caps" href="/en/" hreflang="en">English</a>
     <a class="caps" href="https://www.instagram.com/______iis/" target="_blank" rel="noopener">Instagram</a>
   </nav>
   <div>© <span id="yr">2026</span> 飯田さとみ Satomi Iida<a class="site-credit" href="https://silverfoxpro.com/jap/" target="_blank" rel="noopener">Website designed &amp; developed by Silver Fox Production ATL, Inc.</a></div>
@@ -933,7 +943,7 @@
 
   // Editorial orb: a faceted ball of photos you can roll
   (() => {
-    const PICS = [{"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-1.jpg", "alt": "Fashion shoot hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-3.jpg", "alt": "Fashion portrait with hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-4.jpg", "alt": "Fashion editorial, hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-2.jpg", "alt": "Model portrait, hair and makeup by Satomi Iida"}, {"src": "images/C2246181-4DDE-41D6-91BD-AA5B7A5D7B13.jpg", "alt": "ヘアメイク 飯田さとみ Fashion portrait, hair and makeup by Satomi Iida"}, {"src": "images/E109BB80-B18E-42C6-A492-609E60590C6C.jpg", "alt": "ヘアメイク 飯田さとみ Editorial, hair and makeup by Satomi Iida"}, {"src": "images/99FB0BBF-87AB-4A10-A583-DE0A01EBADAF.jpg", "alt": "ヘアメイク 飯田さとみ Beauty, hair and makeup by Satomi Iida"}, {"src": "images/6C85B05C-187B-4063-AE85-9AB5B70C785B.jpg", "alt": "ヘアメイク 飯田さとみ Beauty portrait, hair and makeup by Satomi Iida"}, {"src": "images/9A04AD0D-5945-4F5D-A321-581AC0C57EDE.jpg", "alt": "ヘアメイク 飯田さとみ Fashion portrait, hair and makeup by Satomi Iida"}, {"src": "images/5763B086-2C0A-4A42-B615-C21C27E1918D.jpg", "alt": "ヘアメイク 飯田さとみ Golf apparel campaign, hair and makeup by Satomi Iida"}, {"src": "images/CE66EC53-5B96-4D0E-A794-119C5BB1481D.jpg", "alt": "ヘアメイク 飯田さとみ Golf apparel campaign, hair and makeup by Satomi Iida"}, {"src": "images/S__221700105_0.jpg", "alt": "ヘアメイク 飯田さとみ Golf apparel campaign, hair and makeup by Satomi Iida"}, {"src": "images/S__221700104_0.jpg", "alt": "ヘアメイク 飯田さとみ Golf apparel campaign, hair and makeup by Satomi Iida"}, {"src": "images/S__221700102.jpg", "alt": "ヘアメイク 飯田さとみ Golf apparel campaign, hair and makeup by Satomi Iida"}];
+    const PICS = [{"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-1.jpg", "alt": "Fashion shoot hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-3.jpg", "alt": "Fashion portrait with hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-4.jpg", "alt": "Fashion editorial, hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-2.jpg", "alt": "Model portrait, hair and makeup by Satomi Iida"}, {"src": "images/iida-satomi-hairmake-fashion-portrait-01.jpg", "alt": "ヘアメイク 飯田さとみ｜ファッションポートレート撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-editorial-01.jpg", "alt": "ヘアメイク 飯田さとみ｜エディトリアル（雑誌）撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-beauty-02.jpg", "alt": "ヘアメイク 飯田さとみ｜ビューティー撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-beauty-01.jpg", "alt": "ヘアメイク 飯田さとみ｜ビューティーポートレート撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-fashion-portrait-02.jpg", "alt": "ヘアメイク 飯田さとみ｜ファッションポートレートのヘアメイク"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-01.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 1"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-02.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 2"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-03.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 3"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-04.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 4"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-05.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 5"}];
     const orb = document.getElementById('orb'), ball = document.getElementById('ball'), count = document.getElementById('orb-count');
     const RINGS = [[-90, 1], [-45, 6], [0, 8], [45, 6], [90, 1]];
     const faces = [];
