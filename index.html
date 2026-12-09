@@ -424,8 +424,9 @@
   .sw-type .sw-n{margin-left:14px}
   .sw-hint{margin-top:10px;font-size:10px;letter-spacing:.14em;color:var(--muted);opacity:.85}
   .subwy{cursor:grab}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<script>(function(){var l='ja';try{l=localStorage.getItem('lang')==='en'?'en':'ja'}catch(e){}document.documentElement.lang=l})();window.wheelNav=function(el,isOpen,go){var acc=0,lock=0;el.addEventListener('wheel',function(e){if(!isOpen())return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=performance.now();if(now<lock){acc=0;return;}acc+=e.deltaX;if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0;lock=now+650;}},{passive:false});};window.T=function(j,e){return document.documentElement.lang==='en'?e:j};</script>
+<script>(function(){var l='ja';try{l=localStorage.getItem('lang')==='en'?'en':'ja'}catch(e){}try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ja'){l=q;localStorage.setItem('lang',l)}}catch(e){}document.documentElement.lang=l})();window.wheelNav=function(el,isOpen,go){var acc=0,lock=0;el.addEventListener('wheel',function(e){if(!isOpen())return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=performance.now();if(now<lock){acc=0;return;}acc+=e.deltaX;if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0;lock=now+650;}},{passive:false});};window.T=function(j,e){return document.documentElement.lang==='en'?e:j};</script>
 </head>
 <body>
 <script>
@@ -530,7 +531,7 @@
       </div>
     </div>
     <div class="hero-text">
-      <h1>飯田さとみ<span class="kana">いいださとみ</span></h1>
+      <h1>飯田さとみ<span class="kana"><span class="vh">（</span>いいださとみ<span class="vh">）</span></span></h1>
       <div class="role l-ja">フリーランス ヘアメイク／ヘアメイクアーティスト</div>
       <div class="en">Satomi Iida<span class="l-en"><br>Freelance Hair &amp; Makeup Artist</span></div>
       <div class="ja"><span class="l-ja">東京を拠点に広告・CM・雑誌の撮影ヘアメイクで活動　海外案件にも対応</span><span class="l-en">Based in Tokyo, available worldwide</span></div>
@@ -538,7 +539,7 @@
         <a class="u" href="#editorial">Fashion &amp; Editorial</a>
         <a class="u" href="#commercial">Commercial &amp; Advertising</a>
         <a class="u" href="#mv">Music Video</a>
-        <a class="u" href="#cm">Commercial</a>
+        <a class="u" href="#cm">Commercial Films</a>
         <a class="u" href="#training">Training</a>
       </div>
     </div>
@@ -550,16 +551,16 @@
       <div class="side"><div class="stick reveal">
         <h2>Commercial &amp;<br>Advertising</h2>
         <p class="l-ja">Sony、Honda、KDDI、アメリカン・エキスプレスなどの広告・CM、アーティストや俳優のヘアメイク。</p>
-        <p class="l-en">Campaigns and TV commercials for brands including Sony, Honda, KDDI and American Express, plus artists, actors and talent.</p>
+        <p class="l-en">Hair and makeup for ad campaigns and TV commercials for brands including Sony, Honda, KDDI and American Express, as well as for artists and actors.</p>
         <p class="l-ja how">スーツケースの写真をタップすると、テレビ画面で作品を順番にご覧いただけます。後ろのホンダの広告をタップすると、駅の広告ボードで大きく表示され、左右にスワイプすると他の広告やCMもご覧いただけます。</p>
-        <p class="l-en how">Tap a photo on the suitcases to watch the work play on a TV screen. Tap the Honda ad behind them to see it on a station billboard, then swipe for more ads.</p>
+        <p class="l-en how">Tap a photo on a suitcase to view the work, one piece after another, on a TV screen. Tap the Honda ad behind the suitcases to see it full size on a station billboard, then swipe left or right to browse more ads and commercials.</p>
         <div class="links"><a class="caps u" href="#cm">View commercial films</a></div>
       </div></div>
       <div class="orb-wrap reveal">
-        <div class="stage" id="stage" aria-label="Commercial &amp; Advertising: three suitcases covered in commercial stills. Drag sideways to spin, drag down to tip over, tap a photo to enlarge.">
+        <div class="stage" id="stage" aria-label="Commercial &amp; Advertising: three suitcases covered in commercial stills. Drag sideways to spin, drag down to tip over, tap a photo to view it on a TV screen.">
           <div class="scene" id="scene"></div>
         </div>
-        <div class="orb-ui caps"><span>17 Works</span><span>TV Commercials</span><span class="orb-hint"><span class="l-ja">タップで拡大　横に回す・下に引いて倒す</span><span class="l-en">Tap to view, spin or tip over</span></span></div>
+        <div class="orb-ui caps"><span>17 Works</span><span>TV Commercials</span><span class="orb-hint"><span class="l-ja">タップで拡大　横に回す・下に引いて倒す</span><span class="l-en">Tap to view, drag to spin, pull down to tip over</span></span></div>
       </div>
     </div>
   </section>
@@ -572,16 +573,16 @@
         <p class="l-ja">ミュージックビデオとCMのヘアメイク。</p>
         <p class="l-ja how">ピラミッドの面をタップするとシアターでMVが、テレビをタップするとCMが大きく再生されます。</p>
         <p class="l-en">Hair and makeup for music videos and commercials.</p>
-        <p class="l-en how">Tap a side of the pyramid to watch the music video in a theater, or tap a TV to play the commercial.</p>
+        <p class="l-en how">Tap a side of the pyramid to watch a music video in theater view, or tap a TV to play a commercial.</p>
       </div></div>
       <div class="shapes">
         <div class="orb-wrap reveal" id="mv">
-          <div class="shape pyr" id="pyr" aria-label="Music videos on a pyramid. Drag to rotate, tap a face to play."><div class="ball" id="pyrBall"></div></div>
-          <div class="orb-ui caps"><span>05 Videos</span><span>Music Video</span><span class="orb-hint"><span class="l-ja">ドラッグで回す　タップで再生</span><span class="l-en">Drag to roll, tap to play</span></span></div>
+          <div class="shape pyr" id="pyr" aria-label="Music videos on a pyramid. Drag to turn, tap a side to play."><div class="ball" id="pyrBall"></div></div>
+          <div class="orb-ui caps"><span>05 Videos</span><span>Music Video</span><span class="orb-hint"><span class="l-ja">ドラッグで回す　タップで再生</span><span class="l-en">Drag to turn, tap to play</span></span></div>
         </div>
         <div class="orb-wrap reveal" id="cm">
           <div class="shape tri" id="tri" aria-label="Commercial films on a rotating three-sided billboard. Drag to turn, tap a face to play."><div class="ball" id="triBall"></div></div>
-          <div class="orb-ui caps"><span>03 Films</span><span>Commercial</span><span class="orb-hint"><span class="l-ja">ドラッグで回す　タップで再生</span><span class="l-en">Drag to turn, tap to play</span></span></div>
+          <div class="orb-ui caps"><span>03 Films</span><span>Commercial</span><span class="orb-hint"><span class="l-ja">左右にドラッグ　テレビをタップで再生</span><span class="l-en">Drag sideways to browse, tap a TV to play</span></span></div>
         </div>
       </div>
     </div>
@@ -594,7 +595,7 @@
         <h2>Corporate<br>Training</h2>
         <p class="l-ja">企業・団体向けのヘアメイク研修・講習、スタッフ向けのメイクレッスンを行っています。内容や人数、時間は目的に合わせてご相談ください。</p>
         <p class="l-en">Hair and makeup training and workshops for companies and organizations, tailored to your goals, group size and schedule.</p>
-        <div class="links"><a class="caps u" href="/training/"><span class="l-ja">研修・メイクレッスンの詳細</span><span class="l-en">Training details</span></a> <a class="caps u" href="#contact"><span class="l-ja">研修のご相談</span><span class="l-en">Inquire</span></a></div>
+        <div class="links"><a class="caps u l-ja" href="/training/">研修・メイクレッスンの詳細</a><a class="caps u l-en" href="/en/training/">Training details</a> <a class="caps u" href="#contact"><span class="l-ja">研修のご相談</span><span class="l-en">Inquire</span></a></div>
       </div></div>
       <div class="reveal">
         <div class="caps" style="color:var(--muted);margin-bottom:14px"><span class="l-ja">企業ヘアメイク研修・メイクレッスン</span><span class="l-en">Selected Clients</span></div>
@@ -609,7 +610,7 @@
     <div class="cols">
       <div class="reveal">
         <h3 class="caps">Selected Clients</h3>
-        <ul><li>Sony</li><li>Honda Motors</li><li>KDDI</li><li>Johnson &amp; Johnson</li><li>Kao</li><li>ReFa</li><li>Rakuten Mobile</li><li>American Express</li><li>Asahi Kasei</li><li>Western Digital</li><li>AXA Life</li><li>Mitsui Shopping Park</li><li>Tokyo Calendar</li></ul>
+        <ul><li>Sony</li><li>Honda</li><li>KDDI</li><li>Johnson &amp; Johnson</li><li>Kao</li><li>ReFa</li><li>Rakuten Mobile</li><li>American Express</li><li>Asahi Kasei</li><li>Western Digital</li><li>AXA Life</li><li>Mitsui Shopping Park</li><li>Tokyo Calendar</li></ul>
       </div>
       <div class="reveal">
         <h3 class="caps">Television &amp; Entertainment</h3>
@@ -634,7 +635,7 @@
       <h2>About</h2>
       <p class="jp l-ja">飯田さとみ（いいださとみ）は、東京を拠点に、広告・CM・テレビ・ファッション・音楽・エディトリアルの現場で活動するフリーランスのヘアメイクアップアーティスト／メイクアップアーティスト。大型の広告キャンペーンやテレビ番組から、アーティスト、俳優、アスリート、企業の撮影まで幅広く担当。被写体、カメラ、そして現場全体を理解したうえで、一つひとつの仕事に向き合っています。大規模な撮影では、ヘアメイクチームの手配にも対応。ファッションショーのヘアメイクや、企業向けのヘアメイク研修・講習も行っています。海外案件・海外撮影のご依頼も承ります。</p>
       <p class="l-en">Satomi Iida is a freelance hair and makeup artist based in Tokyo, working across advertising, television, fashion, music and editorial productions.</p>
-      <p class="l-en">Her experience ranges from major commercial campaigns and television productions to artists, actors, athletes and corporate shoots. She approaches each project with an understanding of the person, the camera and the production. For larger shoots, she can coordinate additional hair and makeup artists. She also works on fashion shows and leads hair and makeup training for companies.</p>
+      <p class="l-en">Her work ranges from major ad campaigns and TV productions to shoots with artists, actors and athletes, as well as corporate shoots. She approaches every job with a clear understanding of the subject, the camera and the set as a whole. For larger shoots, she can coordinate additional hair and makeup artists. She also works on fashion shows and leads hair and makeup training for companies.</p>
       <p class="l-en">Available for productions in Tokyo, across Japan and internationally.</p>
     </div>
     <div class="img"><img loading="lazy" src="images/iida-satomi-hairmake-artist-profile.jpg" alt="ヘアメイクアーティスト 飯田さとみ（いいださとみ）Satomi Iida, freelance hair and makeup artist in Tokyo"></div>
@@ -643,14 +644,14 @@
   <!-- Contact -->
   <section class="contact" id="contact">
     <h2 class="reveal">Looking for<br>Hair &amp; Makeup?</h2>
-    <p class="reveal"><span class="l-ja">撮影・ショー・企業研修のご依頼、スケジュールのお問い合わせはこちらから。</span><span class="l-en">For bookings, shows, training and availability, please get in touch.</span></p>
+    <p class="reveal"><span class="l-ja">撮影・ショー・企業研修のご依頼、スケジュールのお問い合わせはこちらから。</span><span class="l-en">For shoots, shows, corporate training or availability, please get in touch.</span></p>
     <form class="cform reveal" id="cform" novalidate>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div><label for="f-name"><span class="l-ja">お名前</span><span class="l-en">Name</span><span class="req">*</span></label><input id="f-name" name="お名前 Name" required autocomplete="name"></div>
       <div><label for="f-company"><span class="l-ja">会社名・媒体名</span><span class="l-en">Company</span></label><input id="f-company" name="会社名 Company" autocomplete="organization"></div>
       <div><label for="f-email"><span class="l-ja">メールアドレス</span><span class="l-en">Email</span><span class="req">*</span></label><input id="f-email" type="email" name="email" required autocomplete="email"></div>
       <div><label for="f-tel"><span class="l-ja">電話番号</span><span class="l-en">Phone</span></label><input id="f-tel" type="tel" name="電話番号 Phone" autocomplete="tel"></div>
-      <div><label for="f-type"><span class="l-ja">ご依頼の種類</span><span class="l-en">Type</span></label>
+      <div><label for="f-type"><span class="l-ja">ご依頼の種類</span><span class="l-en">Project type</span></label>
         <select id="f-type" name="ご依頼の種類 Type">
           <option data-ja="CM・広告" data-en="Commercial / Advertising">CM・広告</option>
           <option data-ja="ミュージックビデオ" data-en="Music Video">ミュージックビデオ</option>
@@ -667,7 +668,7 @@
           <option data-ja="海外" data-en="Overseas">海外</option>
           <option data-ja="未定" data-en="TBD">未定</option>
         </select></div>
-      <div class="full"><label for="f-date"><span class="l-ja">撮影日・実施日</span><span class="l-en">Date</span></label><input id="f-date" name="撮影日 Date" placeholder="例）2026年12月中旬" data-ph-ja="例）2026年12月中旬" data-ph-en="e.g. Mid-December 2026"></div>
+      <div class="full"><label for="f-date"><span class="l-ja">撮影日・実施日</span><span class="l-en">Date</span></label><input id="f-date" name="撮影日 Date" placeholder="例）2026年12月中旬" data-ph-ja="例）2026年12月中旬" data-ph-en="e.g. mid-December 2026"></div>
       <div class="full"><label for="f-msg"><span class="l-ja">ご依頼内容</span><span class="l-en">Message</span><span class="req">*</span></label><textarea id="f-msg" name="ご依頼内容 Message" required></textarea></div>
       <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
       <div class="send"><button type="submit" class="btn caps" id="f-send"><span class="l-ja">送信する</span><span class="l-en">Send</span></button></div>
@@ -681,13 +682,13 @@
   <nav>
     <a class="caps" href="#portfolio">Portfolio</a>
     <a class="caps" href="#about">About</a>
-    <a class="caps" href="/works/commercial/"><span class="l-ja">CM・広告</span><span class="l-en">Commercial</span></a>
-    <a class="caps" href="/works/music-video/"><span class="l-ja">MV</span><span class="l-en">Music Video</span></a>
-    <a class="caps" href="/works/fashion-editorial/"><span class="l-ja">ファッション</span><span class="l-en">Fashion</span></a>
-    <a class="caps" href="/about/"><span class="l-ja">プロフィール</span><span class="l-en">Profile</span></a>
-    <a class="caps" href="/training/"><span class="l-ja">研修</span><span class="l-en">Training</span></a>
-    <a class="caps" href="/faq/"><span class="l-ja">ご依頼・FAQ</span><span class="l-en">FAQ</span></a>
-    <a class="caps" href="/en/" hreflang="en">English</a>
+    <a class="caps l-ja" href="/works/commercial/">CM・広告</a><a class="caps l-en" href="/en/works/commercial/">Commercial</a>
+    <a class="caps l-ja" href="/works/music-video/">MV</a><a class="caps l-en" href="/en/works/music-video/">Music Video</a>
+    <a class="caps l-ja" href="/works/fashion-editorial/">ファッション</a><a class="caps l-en" href="/en/works/fashion-editorial/">Fashion</a>
+    <a class="caps l-ja" href="/about/">プロフィール</a><a class="caps l-en" href="/en/about/">Full Profile</a>
+    <a class="caps l-ja" href="/training/">研修</a><a class="caps l-en" href="/en/training/">Training</a>
+    <a class="caps l-ja" href="/faq/">ご依頼・FAQ</a><a class="caps l-en" href="/en/faq/">FAQ</a>
+    <a class="caps l-ja" href="/en/" hreflang="en">English</a>
     <a class="caps" href="https://www.instagram.com/______iis/" target="_blank" rel="noopener">Instagram</a>
   </nav>
   <div>© <span id="yr">2026</span> 飯田さとみ Satomi Iida<a class="site-credit" href="https://silverfoxpro.com/jap/" target="_blank" rel="noopener">Website designed &amp; developed by Silver Fox Production ATL, Inc.</a></div>
@@ -874,7 +875,7 @@
   lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(idx + 1); };
   // Lightbox swipe: left/right to change, down to go back
   lbImg.draggable = false;
-  const lbHint = document.createElement('div'); lbHint.className = 'lb-hint caps'; lbHint.innerHTML = '<span class="l-ja">左右にスワイプで切り替え　下にスワイプで戻る</span><span class="l-en">Swipe sideways to browse, down to close</span>'; lb.appendChild(lbHint);
+  const lbHint = document.createElement('div'); lbHint.className = 'lb-hint caps'; lbHint.innerHTML = '<span class="l-ja">左右にスワイプで切り替え　下にスワイプで戻る</span><span class="l-en">Swipe left or right to browse, swipe down to close.</span>'; lb.appendChild(lbHint);
   let sx = 0, sy = 0, sdx = 0, sdy = 0, swiping = false, swiped = false, busy = false;
   const ease = 'transform .28s ease, opacity .28s ease, box-shadow .28s ease';
   lb.addEventListener('pointerdown', e => {
@@ -923,7 +924,7 @@
   const cform = document.getElementById('cform'), fmsg = document.getElementById('form-msg'), fsend = document.getElementById('f-send');
   if (/[?&]sent=1/.test(location.search)) {
     fmsg.className = 'form-msg ok';
-    fmsg.textContent = T('送信しました。ありがとうございます。折り返しご連絡いたします。','Thank you, your message has been sent.');
+    fmsg.textContent = T('送信しました。ありがとうございます。折り返しご連絡いたします。','Thank you. Your message has been sent, and Satomi will get back to you.');
     setTimeout(() => document.getElementById('contact').scrollIntoView(), 300);
   }
   cform.addEventListener('submit', e => {
@@ -1151,7 +1152,7 @@
     before.parentNode.insertBefore(stage, before); stage.appendChild(box);
     panels.forEach(p => { p.classList.remove('reveal'); p.classList.add('cpanel'); box.appendChild(p); });
     const dots = document.createElement('div'); dots.className = 'cdots';
-    const hint = document.createElement('div'); hint.className = 'chint caps'; hint.innerHTML = '<span class="l-ja">自動で回ります　左右にスワイプ・項目名をタップで切り替え</span><span class="l-en">Turns on its own. Swipe or tap a title to switch</span>';
+    const hint = document.createElement('div'); hint.className = 'chint caps'; hint.innerHTML = '<span class="l-ja">自動で回ります　左右にスワイプ・項目名をタップで切り替え</span><span class="l-en">Rotates automatically. Swipe or tap a title to switch.</span>';
     stage.after(dots); dots.after(hint);
     let cur = 0, W = 0, depth = 0, drag = false, sx = 0, dx = 0, btns = [];
     const at = () => ((cur % N) + N) % N;
@@ -1206,7 +1207,7 @@
 <script>
 (() => {
   const META = window.TV_META = {
-    'Gatsby': ['ギャツビー　PROJECT THE WAY', 'GATSBY  Project THE WAY', 'ad', [.035, .03, .035, .03]],
+    'Gatsby': ['ギャツビー　PROJECT THE WAY', 'GATSBY PROJECT THE WAY', 'ad', [.035, .03, .035, .03]],
     'Honda': ['ホンダ　プレリュード', 'Honda Prelude', 'ad', [0, 0, 0, 0]],
     'Komatsu': ['コマツ', 'Komatsu', 'cm', [.14, .015, .18, 0]],
     'Ishida Best': ['ISHIDA', 'ISHIDA', 'cm', [.14, 0, .18, 0]],
@@ -1226,7 +1227,7 @@
     'Western Digital': ['ウエスタンデジタル', 'Western Digital', 'cm', [.12, 0, .17, 0]]
   };
   const ov = document.createElement('div'); ov.className = 'tvlb'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Commercial viewer');
-  ov.innerHTML = '<div class="tv-scene"><button class="tv-close caps" aria-label="Close">Close ✕</button><div class="tv"><div class="tv-screen"><div class="tv-glare"></div></div></div><div class="tv-stand"></div><div class="tv-cab"><div class="tv-top"></div><div class="tv-drawers"><i></i><i></i><i></i></div></div><div class="tv-legs"><b class="l2"></b><b class="l3"></b><b class="l1"></b><b class="l4"></b></div><div class="tv-floor"></div><div class="tv-cap"><div class="tv-name"></div><div class="tv-meta caps"><span class="tv-type"></span><span class="tv-count"></span></div></div><div class="tv-hint caps"><span class="l-ja">左右にスワイプで切り替え　下にスワイプで戻る</span><span class="l-en">Swipe sideways to browse, down to close</span></div></div>';
+  ov.innerHTML = '<div class="tv-scene"><button class="tv-close caps" aria-label="Close">Close ✕</button><div class="tv"><div class="tv-screen"><div class="tv-glare"></div></div></div><div class="tv-stand"></div><div class="tv-cab"><div class="tv-top"></div><div class="tv-drawers"><i></i><i></i><i></i></div></div><div class="tv-legs"><b class="l2"></b><b class="l3"></b><b class="l1"></b><b class="l4"></b></div><div class="tv-floor"></div><div class="tv-cap"><div class="tv-name"></div><div class="tv-meta caps"><span class="tv-type"></span><span class="tv-count"></span></div></div><div class="tv-hint caps"><span class="l-ja">左右にスワイプで切り替え　下にスワイプで戻る</span><span class="l-en">Swipe left or right to browse, swipe down to close.</span></div></div>';
   document.body.appendChild(ov);
   ov.querySelector('.tv-cap').appendChild(ov.querySelector('.tv-hint'));
   const scene = ov.querySelector('.tv-scene'), scr = ov.querySelector('.tv-screen');
@@ -1321,7 +1322,7 @@
 <script>
 (() => {
   const th = document.createElement('div'); th.className = 'thlb'; th.setAttribute('role', 'dialog'); th.setAttribute('aria-modal', 'true'); th.setAttribute('aria-label', 'Music video theater');
-  th.innerHTML = '<svg class="th-room" aria-hidden="true"></svg><div class="th-wrap"><button class="th-close caps" aria-label="Close">Close ✕</button><div class="th-screen"></div><div class="th-cap caps"><span class="th-title">Music Video</span><span class="th-count"></span></div></div><button class="th-nav th-prev" aria-label="Previous">‹</button><button class="th-nav th-next" aria-label="Next">›</button><div class="th-seats"></div><div class="th-hint caps"><span class="l-ja">左右にスワイプで次のMV　下にスワイプで戻る</span><span class="l-en">Swipe sideways for the next video, down to close</span></div>';
+  th.innerHTML = '<svg class="th-room" aria-hidden="true"></svg><div class="th-wrap"><button class="th-close caps" aria-label="Close">Close ✕</button><div class="th-screen"></div><div class="th-cap caps"><span class="th-title">Music Video</span><span class="th-count"></span></div></div><button class="th-nav th-prev" aria-label="Previous">‹</button><button class="th-nav th-next" aria-label="Next">›</button><div class="th-seats"></div><div class="th-hint caps"><span class="l-ja">左右にスワイプで次のMV　下にスワイプで戻る</span><span class="l-en">Swipe left or right for the next video, swipe down to close.</span></div>';
   document.body.appendChild(th);
   const wrap = th.querySelector('.th-wrap'), scr = th.querySelector('.th-screen'), count = th.querySelector('.th-count'), seats = th.querySelector('.th-seats');
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -1453,7 +1454,7 @@
   const lb = document.createElement('div'); lb.className = 'stvlb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Commercial film viewer');
   const big = mkTV(); big.insertAdjacentHTML('afterbegin', '<button class="stvlb-close caps" aria-label="Close">Close ✕</button>');
   lb.appendChild(big);
-  lb.insertAdjacentHTML('beforeend', '<div class="stvlb-name"></div><div class="stvlb-cap caps"><span>Commercial　<b class="n" style="font-weight:400"></b></span><span class="h"><span class="l-ja">左右にスワイプで切り替え　下にスワイプで戻る</span><span class="l-en">Swipe sideways to browse, down to close</span></span></div><button class="stvlb-nav prev" aria-label="Previous">‹</button><button class="stvlb-nav next" aria-label="Next">›</button>');
+  lb.insertAdjacentHTML('beforeend', '<div class="stvlb-name"></div><div class="stvlb-cap caps"><span>Commercial　<b class="n" style="font-weight:400"></b></span><span class="h"><span class="l-ja">左右にスワイプで切り替え　下にスワイプで戻る</span><span class="l-en">Swipe left or right to browse, swipe down to close.</span></span></div><button class="stvlb-nav prev" aria-label="Previous">‹</button><button class="stvlb-nav next" aria-label="Next">›</button>');
   document.body.appendChild(lb);
   const bsc = big.querySelector('.stv-screen'), num = lb.querySelector('.stvlb-cap .n'), nameEl = lb.querySelector('.stvlb-name');
   const title = () => { nameEl.textContent = TITLES[k][document.documentElement.lang === 'en' ? 1 : 0]; };
@@ -1502,11 +1503,11 @@
   // Station billboard: Honda first, then swipe through the other ads and commercial stills
   const ad = ov.querySelector('.sw-ad'), img = ad.querySelector('img'), frame = ov.querySelector('.sw-frame');
   const nameEl = ov.querySelector('.sw-name'), typeEl = ov.querySelector('.sw-type');
-  ov.querySelector('.sw-cap').insertAdjacentHTML('beforeend', '<div class="sw-hint caps"><span class="l-ja">左右にスワイプで他の広告へ　下にスワイプで戻る</span><span class="l-en">Swipe sideways for more, down to close</span></div>');
+  ov.querySelector('.sw-cap').insertAdjacentHTML('beforeend', '<div class="sw-hint caps"><span class="l-ja">左右にスワイプで他の広告へ　下にスワイプで戻る</span><span class="l-en">Swipe left or right for more, swipe down to close.</span></div>');
   const BASE = 'https://silverfoxpro.com/wp-content/uploads/2026/08/', MT = window.TV_META || {};
   const ADS = [
     { src: BASE + 'Satomi-Iida-Honda-Prelude.jpg', w: 1239, h: 875, ja: 'ホンダ　プレリュード', en: 'Honda Prelude', ad: true },
-    { src: BASE + 'Satomi-IIDA0003.jpg', crop: [45, 30, 1410, 784], ja: 'ギャツビー　PROJECT THE WAY', en: 'GATSBY  Project THE WAY', ad: true }
+    { src: BASE + 'Satomi-IIDA0003.jpg', crop: [45, 30, 1410, 784], ja: 'ギャツビー　PROJECT THE WAY', en: 'GATSBY PROJECT THE WAY', ad: true }
   ];
   (typeof CROPS !== 'undefined' ? CROPS : []).forEach(([file, name, x, y, w, hh]) => {
     const mm = MT[name] || ['', '', 'cm', [0, 0, 0, 0]], [t, rr, b, l] = mm[3];
