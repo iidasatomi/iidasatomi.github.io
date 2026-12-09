@@ -1557,5 +1557,28 @@
   addEventListener('resize', () => ov.classList.contains('open') && size());
 })();
 </script>
+<script>
+/* Story recording mode: open https://satomi-iida.com/?story and screen-record.
+   Plays the cover, rests on the orb, scrolls past the pyramid and stops at the TVs. */
+(function(){
+  if(!/[?&]story\b/.test(location.search)) return;
+  document.documentElement.style.scrollBehavior='auto';
+  var st=document.createElement('style'); st.textContent='html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}'; document.head.appendChild(st);
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var seg=function(to,dur){return new Promise(function(r){var from=scrollY,t0=performance.now();(function f(n){var t=Math.min(1,(n-t0)/dur);scrollTo(0,from+(to-from)*ease(t));t<1?requestAnimationFrame(f):r();})(t0);});};
+  var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  var y=function(el){return el.getBoundingClientRect().top+scrollY};
+  var run=async function(){
+    scrollTo(0,0); await wait(2200);
+    var pyr=document.getElementById('pyr'), tv=document.querySelector('.tvrow');
+    if(!pyr||!tv) return;
+    await seg(y(pyr)-innerHeight*0.3, 7000);
+    await wait(1600);
+    await seg(y(tv)-innerHeight*0.32, 3800);
+  };
+  var check=function(){ document.getElementById('cover') ? setTimeout(check,100) : run(); };
+  addEventListener('load',function(){ setTimeout(check,300); });
+})();
+</script>
 </body>
 </html>
