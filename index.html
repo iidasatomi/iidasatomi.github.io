@@ -1585,7 +1585,9 @@
     if(!pyr||!tv) return;
     await glide(target(pyr,0.3), 8000);
     await wait(1800);
-    await glide(target(tv,0.32), 4500);
+    var hd=document.querySelector('header'), top=(hd?hd.getBoundingClientRect().bottom:70)+24;
+    var end=Math.min(target(pyr,0)-top, target(tv,0.3));
+    await glide(end, 4200);
   };
   var check=function(){ document.getElementById('cover') ? setTimeout(check,80) : run(); };
   addEventListener('load',function(){ setTimeout(check,200); });
