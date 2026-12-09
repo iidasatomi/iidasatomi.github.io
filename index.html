@@ -1559,25 +1559,36 @@
 </script>
 <script>
 /* Story recording mode: open https://satomi-iida.com/?story and screen-record.
-   Plays the cover, rests on the orb, scrolls past the pyramid and stops at the TVs. */
+   Plays the cover, rests on the orb, glides past the pyramid and stops at the TVs.
+   The page is moved with a GPU transform instead of real scrolling, so the
+   browser toolbar never resizes and nothing jumps while recording. */
 (function(){
   if(!/[?&]story\b/.test(location.search)) return;
-  document.documentElement.style.scrollBehavior='auto';
-  var st=document.createElement('style'); st.textContent='html,body{scrollbar-width:none}::-webkit-scrollbar{display:none}'; document.head.appendChild(st);
-  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
-  var seg=function(to,dur){return new Promise(function(r){var from=scrollY,t0=performance.now();(function f(n){var t=Math.min(1,(n-t0)/dur);scrollTo(0,from+(to-from)*ease(t));t<1?requestAnimationFrame(f):r();})(t0);});};
+  var root=document.documentElement;
+  var st=document.createElement('style');
+  st.textContent='html,body{overflow:hidden!important;overscroll-behavior:none;height:100%}main,footer{will-change:transform;backface-visibility:hidden}';
+  document.head.appendChild(st);
+  document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager'});
+  var parts=function(){return [document.querySelector('main'),document.querySelector('footer')].filter(Boolean)};
+  var off=0, setY=function(v){off=v;parts().forEach(function(el){el.style.transform='translate3d(0,'+(-v).toFixed(2)+'px,0)'});};
+  var ease=function(t){return -(Math.cos(Math.PI*t)-1)/2};
+  var glide=function(to,dur){return new Promise(function(r){var from=off,t0=null;(function f(n){if(t0===null)t0=n;var t=Math.min(1,(n-t0)/dur);setY(from+(to-from)*ease(t));t<1?requestAnimationFrame(f):r();})(performance.now()) ;});};
   var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
-  var y=function(el){return el.getBoundingClientRect().top+scrollY};
+  var target=function(el,frac){return el.getBoundingClientRect().top+off-innerHeight*frac};
+  var ready=function(){var imgs=[].slice.call(document.images).filter(function(i){return !i.complete});return Promise.race([Promise.all(imgs.map(function(i){return new Promise(function(r){i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})})})),wait(4000)]);};
   var run=async function(){
-    scrollTo(0,0); await wait(2200);
+    window.scrollTo(0,0);
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+    await ready();
+    await wait(1800);
     var pyr=document.getElementById('pyr'), tv=document.querySelector('.tvrow');
     if(!pyr||!tv) return;
-    await seg(y(pyr)-innerHeight*0.3, 7000);
-    await wait(1600);
-    await seg(y(tv)-innerHeight*0.32, 3800);
+    await glide(target(pyr,0.3), 8000);
+    await wait(1800);
+    await glide(target(tv,0.32), 4500);
   };
-  var check=function(){ document.getElementById('cover') ? setTimeout(check,100) : run(); };
-  addEventListener('load',function(){ setTimeout(check,300); });
+  var check=function(){ document.getElementById('cover') ? setTimeout(check,80) : run(); };
+  addEventListener('load',function(){ setTimeout(check,200); });
 })();
 </script>
 </body>
