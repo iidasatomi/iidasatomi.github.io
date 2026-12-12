@@ -463,7 +463,10 @@
     var open = function (fast) {
       if (done2) return; done2 = true; clearTimeout(timer);
       if (!el) { putBack(); return; }
-      c2.classList.add('open'); spin(kind === 'orb' ? 1.6 : 1.4);
+      c2.classList.add('open');
+      // keep spinning while it opens, slowing to the normal pace as it lands
+      var s0 = kind === 'orb' ? 34 : 2, t1 = performance.now(), sd = fast ? 450 : 1100;
+      (function slow(n) { var t = Math.min(1, (n - t1) / sd); spin(1 + (s0 - 1) * Math.pow(1 - t, 2)); if (t < 1 && document.getElementById('cover2')) requestAnimationFrame(slow); })(t1);
       var a = el.getBoundingClientRect(), dur = fast ? 450 : 1100;
       el.style.transition = 'transform ' + dur + 'ms cubic-bezier(.65,0,.25,1), opacity ' + dur + 'ms ease';
       if (kind === 'orb') {
@@ -485,8 +488,11 @@
       requestAnimationFrame(function () { c2.classList.add('in'); });
       // spin fast, then ease down to the normal speed
       started = performance.now();
-      (function ramp(now) { if (done2) return; var t = Math.min(1, (now - started) / 2600); spin(1 + 11 * Math.pow(1 - t, 2)); if (t < 1) requestAnimationFrame(ramp); })(started);
-      timer = setTimeout(function () { open(false); }, 3000);
+      // orb: whirls at top speed the whole time and opens mid-spin
+      // pyramid: twice the normal pace, on screen about twice as long
+      var HOLD = kind === 'orb' ? 2600 : 6000;
+      (function ramp(now) { if (done2) return; var t = Math.min(1, (now - started) / (HOLD - 400)); spin(kind === 'orb' ? 34 : 2 + 22 * Math.pow(1 - t, 2)); if (t < 1) requestAnimationFrame(ramp); })(started);
+      timer = setTimeout(function () { open(false); }, HOLD);
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
     c2.addEventListener('click', function () { open(true); });
