@@ -436,16 +436,17 @@
   // Rotate the cover on each visit: 1st brush wipe, 2nd the site's orb, 3rd the site's pyramid, then repeat
   var story = /[?&]story\b/.test(location.search), coverN = 0;
   try { coverN = parseInt(localStorage.getItem('coverN') || '0', 10) || 0; } catch (e) {}
-  var demo = /[?&]demo\b/.test(location.search);
-  if (demo && !/[?&]go\b/.test(location.search)) {
+  var demo = /[?&]demo\b/.test(location.search), covers = /[?&]covers\b/.test(location.search);
+  var cm = location.search.match(/[?&]c=(\d)/), cIdx = cm ? +cm[1] : 0;
+  if ((demo || covers) && !/[?&]go\b/.test(location.search)) {
     // demo recording: wait on a blank screen until Space is pressed, then start from a fresh load
-    var gate = document.createElement('div'); gate.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:24px;font:11px/1 sans-serif;letter-spacing:.2em;color:#ddd';
+    var gate = document.createElement('div'); gate.style.cssText = 'position:fixed;inset:0;z-index:99999;background:' + (covers ? '#000' : '#fff') + ';display:flex;align-items:flex-end;justify-content:center;padding-bottom:24px;font:11px/1 sans-serif;letter-spacing:.2em;color:#ddd';
     gate.textContent = 'SPACE'; document.body.insertBefore(gate, document.body.firstChild); document.documentElement.style.overflow = 'hidden';
-    addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); location.replace(location.href + (location.search ? '&' : '?') + 'go=1'); } });
+    addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); location.replace(location.href + (location.search ? '&' : '?') + 'go=1' + (covers ? '&c=0' : '')); } });
     return;
   }
-  var coverV = demo ? (/[?&]demo=2\b/.test(location.search) ? 0 : 1) : story ? 0 : coverN % 3;
-  if (!story && !demo) { try { localStorage.setItem('coverN', String(coverN + 1)); } catch (e) {} }
+  var coverV = covers ? cIdx % 3 : demo ? (/[?&]demo=2\b/.test(location.search) ? 0 : 1) : story ? 0 : coverN % 3;
+  if (!story && !demo && !covers) { try { localStorage.setItem('coverN', String(coverN + 1)); } catch (e) {} }
   if (coverV !== 0) {
     var kind = coverV === 1 ? 'orb' : 'pyr';
     var st = document.createElement('style');
@@ -1769,6 +1770,19 @@
     await wait(600); cur.style.opacity='0';
   };
   var check=function(){ document.getElementById('cover2')||document.getElementById('cover') ? setTimeout(check,100) : run(); };
+  addEventListener('load',function(){ setTimeout(check,300); });
+})();
+</script>
+<script>
+/* Cover reel: https://satomi-iida.com/?covers&lang=ja — black screen, press Space, then the three covers
+   play one after another (brush, orb, pyramid), each separated by a short black frame for editing. */
+(function(){
+  if(!/[?&]covers\b/.test(location.search) || !/[?&]go\b/.test(location.search)) return;
+  var m=location.search.match(/[?&]c=(\d)/), c=m?+m[1]:0;
+  var st=document.createElement('style'); st.textContent='*{cursor:none!important}'; document.head.appendChild(st);
+  var black=function(){var b=document.createElement('div');b.style.cssText='position:fixed;inset:0;z-index:999999;background:#000;opacity:0;transition:opacity .25s';document.body.appendChild(b);requestAnimationFrame(function(){b.style.opacity='1'});};
+  var next=function(){ black(); if(c<2) setTimeout(function(){ location.replace(location.href.replace(/([?&]c=)\d/,'$1'+(c+1))); },1200); };
+  var check=function(){ document.getElementById('cover2')||document.getElementById('cover') ? setTimeout(check,100) : setTimeout(next,2500); };
   addEventListener('load',function(){ setTimeout(check,300); });
 })();
 </script>
