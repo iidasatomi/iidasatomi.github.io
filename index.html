@@ -444,7 +444,7 @@
     addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); location.replace(location.href + (location.search ? '&' : '?') + 'go=1'); } });
     return;
   }
-  var coverV = demo ? 1 : story ? 0 : coverN % 3;
+  var coverV = demo ? (/[?&]demo=2\b/.test(location.search) ? 0 : 1) : story ? 0 : coverN % 3;
   if (!story && !demo) { try { localStorage.setItem('coverN', String(coverN + 1)); } catch (e) {} }
   if (coverV !== 0) {
     var kind = coverV === 1 ? 'orb' : 'pyr';
@@ -1679,7 +1679,7 @@
    Plays the orb cover, then an on-screen cursor uses the real site: opens an orb photo, swipes three photos,
    closes, scrolls to the pyramid and opens a music video in the theater. Real events, real components. */
 (function(){
-  if(!/[?&]demo\b/.test(location.search) || !/[?&]go\b/.test(location.search)) return;
+  if(!/[?&]demo\b/.test(location.search) || !/[?&]go\b/.test(location.search) || /[?&]demo=2\b/.test(location.search)) return;
   var st=document.createElement('style'); st.textContent='*{cursor:none!important}html{scroll-behavior:auto!important}#dcur{position:fixed;left:0;top:0;z-index:100000;pointer-events:none;width:26px;height:38px;transform:translate(-100px,-100px);transition:opacity .5s}#dcur svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}.dring{position:fixed;z-index:99999;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(40,40,40,.55);animation:dring .55s ease-out forwards}@keyframes dring{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}';
   document.head.appendChild(st);
   var cur=document.createElement('div'); cur.id='dcur'; cur.innerHTML='<svg width="26" height="38" viewBox="0 0 13 19"><path d="M1 1v15l3.6-3.4 2.6 5.6 2.2-1-2.6-5.4H12z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>';
@@ -1716,6 +1716,57 @@
     // 5. open the music video theater
     var q=pyrPoint(); await move(q[0],q[1],1000); q=pyrPoint(); await move(q[0],q[1],160); await tap(cx,cy);
     await wait(1200); cur.style.opacity='0';
+  };
+  var check=function(){ document.getElementById('cover2')||document.getElementById('cover') ? setTimeout(check,100) : run(); };
+  addEventListener('load',function(){ setTimeout(check,300); });
+})();
+</script>
+<script>
+/* Demo 2: https://satomi-iida.com/?demo=2&lang=ja — the suitcases and the Honda billboard.
+   Tips the suitcases over and back up, opens the TV viewer, then the station billboard and swipes the ads. */
+(function(){
+  if(!/[?&]demo=2\b/.test(location.search) || !/[?&]go\b/.test(location.search)) return;
+  var st=document.createElement('style'); st.textContent='*{cursor:none!important}html{scroll-behavior:auto!important}#dcur{position:fixed;left:0;top:0;z-index:100000;pointer-events:none;width:26px;height:38px;transform:translate(-100px,-100px);transition:opacity .5s}#dcur svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}.dring{position:fixed;z-index:99999;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(40,40,40,.55);animation:dring .55s ease-out forwards}@keyframes dring{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}';
+  document.head.appendChild(st);
+  var cur=document.createElement('div'); cur.id='dcur'; cur.innerHTML='<svg width="26" height="38" viewBox="0 0 13 19"><path d="M1 1v15l3.6-3.4 2.6 5.6 2.2-1-2.6-5.4H12z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+  var cx=innerWidth*0.82, cy=innerHeight*0.8;
+  var put=function(x,y){cx=x;cy=y;cur.style.transform='translate('+(x-2)+'px,'+(y-2)+'px)';};
+  var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var move=function(x,y,dur,cb){var x0=cx,y0=cy;return new Promise(function(r){var t0=performance.now();(function f(n){var t=Math.min(1,(n-t0)/dur),e=ease(t);put(x0+(x-x0)*e,y0+(y-y0)*e);if(cb)cb(cx,cy);t<1?requestAnimationFrame(f):r();})(t0);});};
+  var ev=function(type,target,x,y,btns){target.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,composed:true,clientX:x,clientY:y,pointerId:7,pointerType:'mouse',isPrimary:true,button:0,buttons:btns}));};
+  var ring=function(x,y){var r=document.createElement('div');r.className='dring';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(function(){r.remove()},600);};
+  var center=function(el){var b=el.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2];};
+  var ease2=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+  var scrollToY=function(to,dur){var from=scrollY;return new Promise(function(r){var t0=performance.now();(function f(n){var t=Math.min(1,(n-t0)/dur);scrollTo(0,from+(to-from)*ease2(t));t<1?requestAnimationFrame(f):r();})(t0);});};
+  var stage,cases;
+  var caseRect=function(i){var fs=cases[i].querySelectorAll('.dface'),l=1e9,t=1e9,r=-1e9,b=-1e9;fs.forEach(function(f){var q=f.getBoundingClientRect();if(!q.width)return;l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom);});return {l:l,t:t,r:r,b:b,cx:(l+r)/2,cy:(t+b)/2};};
+  var hitCase=function(i){var q=caseRect(i);for(var gy=0.5;gy>0.1;gy-=0.08)for(var gx=0.5;gx<0.8;gx+=0.1){var x=q.l+(q.r-q.l)*gx,y=q.t+(q.b-q.t)*gy,el=document.elementFromPoint(x,y);if(el&&el.closest&&el.closest('.case')===cases[i])return [x,y,el];}return null;};
+  var drag=async function(i,dy,dx){var p=hitCase(i);if(!p)return;await move(p[0],p[1],700);ev('pointerdown',p[2],cx,cy,1);var x0=cx,y0=cy;await move(x0+(dx||0),y0+dy,650,function(x,y){ev('pointermove',stage,x,y,1);});ev('pointerup',stage,cx,cy,0);};
+  var run=async function(){
+    stage=document.getElementById('stage'); cases=[].slice.call(document.querySelectorAll('#stage .case'));
+    document.body.appendChild(cur); put(cx,cy);
+    await wait(1000);
+    var s=stage.getBoundingClientRect(); await scrollToY(scrollY+s.top-Math.max(70,(innerHeight-s.height)/2),2400);
+    await wait(1400);
+    // tip a suitcase over, stand it back up, twice
+    await drag(0,240,20); await wait(1500);
+    await drag(0,-260,0); await wait(1500);
+    await drag(2,240,-20); await wait(1500);
+    await drag(2,-260,0); await wait(1500);
+    // click a photo on a suitcase: the TV viewer opens and plays the ads one after another
+    var p=hitCase(1)||hitCase(0); if(p){ await move(p[0],p[1],900); await wait(150); p=hitCase(1)||p; ring(p[0],p[1]); ev('pointerdown',p[2],p[0],p[1],1); await wait(90); ev('pointerup',stage,p[0],p[1],0); }
+    await wait(6500);
+    var tc=document.querySelector('.tvlb .tv-close'); if(tc){var c=center(tc); await move(c[0],c[1],800); ring(cx,cy); tc.click();} await wait(1200);
+    // click the Honda ad behind the suitcases: it opens big on a station billboard
+    s=stage.getBoundingClientRect(); var hp=null;
+    for(var gy=0.08;gy<0.45&&!hp;gy+=0.04)for(var gx=0.5;gx<0.95;gx+=0.07){var x=s.left+s.width*gx,y=s.top+s.height*gy,el=document.elementFromPoint(x,y);if(el&&stage.contains(el)&&!el.closest('.case')){hp=[x,y,el];break;}}
+    if(hp){ await move(hp[0],hp[1],900); ring(cx,cy); ev('pointerdown',hp[2],cx,cy,1); await wait(90); ev('pointerup',stage,cx,cy,0); }
+    await wait(2200);
+    // swipe through the billboard ads
+    var ov=document.querySelector('.subwy'), ad=ov&&ov.querySelector('.sw-ad');
+    for(var k=0;k<4&&ad;k++){ var a=center(ad); await move(a[0]+120,a[1],600); ev('pointerdown',ad,cx,cy,1); await move(cx-260,cy,480); ev('pointerup',ov,cx,cy,0); await wait(1700); }
+    await wait(600); cur.style.opacity='0';
   };
   var check=function(){ document.getElementById('cover2')||document.getElementById('cover') ? setTimeout(check,100) : run(); };
   addEventListener('load',function(){ setTimeout(check,300); });
