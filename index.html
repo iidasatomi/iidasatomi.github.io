@@ -442,7 +442,7 @@
     var kind = coverV === 1 ? 'orb' : 'pyr';
     var st = document.createElement('style');
     st.textContent = '#cover2{position:fixed;inset:0;z-index:300;background:#fff;display:flex;align-items:center;justify-content:center;transition:background-color .9s ease;cursor:pointer}'
-      + '#cover2 .c2-stage{width:' + (kind === 'orb' ? 'min(84vw,66vh,720px)' : 'min(92vw,74vh,760px)') + ';margin-top:-6vh}'
+      + '#cover2 .c2-stage{width:' + (kind === 'orb' ? 'min(80vw,54vh,680px)' : 'min(88vw,62vh,720px)') + ';margin-top:' + (kind === 'orb' ? '-16vh' : '-22vh') + '}'
       + '#cover2 .c2-stage > *{width:100%!important;max-width:none!important;margin:0!important}'
       + '#cover2 .c2-text{position:absolute;left:clamp(24px,6vw,90px);bottom:clamp(48px,9vh,110px);color:var(--ink,#1c1c1c);opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}'
       + '#cover2.in .c2-text{opacity:1;transform:none}'
