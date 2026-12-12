@@ -463,7 +463,7 @@
     var open = function (fast) {
       if (done2) return; done2 = true; clearTimeout(timer);
       if (!el) { putBack(); return; }
-      c2.classList.add('open');
+      if (kind === 'orb') c2.classList.add('open');
       // keep spinning while it opens, slowing to the normal pace as it lands
       var s0 = kind === 'orb' ? 34 : 2, t1 = performance.now(), sd = fast ? 450 : 1100;
       (function slow(n) { var t = Math.min(1, (n - t1) / sd); spin(1 + (s0 - 1) * Math.pow(1 - t, 2)); if (t < 1 && document.getElementById('cover2')) requestAnimationFrame(slow); })(t1);
@@ -474,7 +474,13 @@
         el.style.transformOrigin = '0 0';
         el.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + s + ')';
       } else {
-        el.style.transform = 'scale(1.7)'; el.style.opacity = '0';
+        // pyramid glides away into the distance first; the page appears only after it is fully gone
+        var pd = fast ? 450 : 1500;
+        c2.querySelector('.c2-text').style.opacity = '0'; c2.querySelector('.cv-skip').style.opacity = '0';
+        el.style.transition = 'transform ' + pd + 'ms cubic-bezier(.55,0,.8,.4), opacity ' + pd + 'ms cubic-bezier(.7,0,.9,.6)';
+        el.style.transform = 'translateY(-4vh) scale(.06)'; el.style.opacity = '0';
+        setTimeout(function () { c2.classList.add('open'); setTimeout(putBack, fast ? 300 : 900); }, pd + 60);
+        return;
       }
       setTimeout(putBack, dur + 40);
     };
@@ -490,7 +496,7 @@
       started = performance.now();
       // orb: whirls at top speed the whole time and opens mid-spin
       // pyramid: twice the normal pace, on screen about twice as long
-      var HOLD = kind === 'orb' ? 2600 : 6000;
+      var HOLD = kind === 'orb' ? 5200 : 6000;
       (function ramp(now) { if (done2) return; var t = Math.min(1, (now - started) / (HOLD - 400)); spin(kind === 'orb' ? 34 : 2 + 22 * Math.pow(1 - t, 2)); if (t < 1) requestAnimationFrame(ramp); })(started);
       timer = setTimeout(function () { open(false); }, HOLD);
     };
