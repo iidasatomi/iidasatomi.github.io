@@ -477,9 +477,12 @@
         // pyramid glides away into the distance first; the page appears only after it is fully gone
         var pd = fast ? 450 : 1500;
         c2.querySelector('.c2-text').style.opacity = '0'; c2.querySelector('.cv-skip').style.opacity = '0';
-        el.style.transition = 'transform ' + pd + 'ms cubic-bezier(.55,0,.8,.4), opacity ' + pd + 'ms cubic-bezier(.7,0,.9,.6)';
+        el.style.transition = 'transform ' + pd + 'ms cubic-bezier(.55,0,.8,.4), opacity ' + Math.round(pd * 0.8) + 'ms cubic-bezier(.6,0,.9,.5)';
         el.style.transform = 'translateY(-4vh) scale(.06)'; el.style.opacity = '0';
-        setTimeout(function () { c2.classList.add('open'); setTimeout(putBack, fast ? 300 : 900); }, pd + 60);
+        // wait for the transition to really finish (plus a short beat) before revealing the page
+        var shown = false, reveal = function () { if (shown) return; shown = true; setTimeout(function () { c2.classList.add('open'); setTimeout(putBack, fast ? 300 : 900); }, fast ? 0 : 250); };
+        el.addEventListener('transitionend', function (e) { if (e.propertyName === 'transform') reveal(); });
+        setTimeout(reveal, pd + 400);
         return;
       }
       setTimeout(putBack, dur + 40);
