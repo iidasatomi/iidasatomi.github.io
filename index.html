@@ -436,8 +436,16 @@
   // Rotate the cover on each visit: 1st brush wipe, 2nd the site's orb, 3rd the site's pyramid, then repeat
   var story = /[?&]story\b/.test(location.search), coverN = 0;
   try { coverN = parseInt(localStorage.getItem('coverN') || '0', 10) || 0; } catch (e) {}
-  var coverV = story ? 0 : coverN % 3;
-  if (!story) { try { localStorage.setItem('coverN', String(coverN + 1)); } catch (e) {} }
+  var demo = /[?&]demo\b/.test(location.search);
+  if (demo && !/[?&]go\b/.test(location.search)) {
+    // demo recording: wait on a blank screen until Space is pressed, then start from a fresh load
+    var gate = document.createElement('div'); gate.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:24px;font:11px/1 sans-serif;letter-spacing:.2em;color:#ddd';
+    gate.textContent = 'SPACE'; document.body.insertBefore(gate, document.body.firstChild); document.documentElement.style.overflow = 'hidden';
+    addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); location.replace(location.href + (location.search ? '&' : '?') + 'go=1'); } });
+    return;
+  }
+  var coverV = demo ? 1 : story ? 0 : coverN % 3;
+  if (!story && !demo) { try { localStorage.setItem('coverN', String(coverN + 1)); } catch (e) {} }
   if (coverV !== 0) {
     var kind = coverV === 1 ? 'orb' : 'pyr';
     var st = document.createElement('style');
@@ -1664,6 +1672,53 @@
   };
   var check=function(){ document.getElementById('cover') ? setTimeout(check,80) : run(); };
   addEventListener('load',function(){ setTimeout(check,200); });
+})();
+</script>
+<script>
+/* Demo recording mode: open https://satomi-iida.com/?demo&lang=ja, start screen recording, press Space.
+   Plays the orb cover, then an on-screen cursor uses the real site: opens an orb photo, swipes three photos,
+   closes, scrolls to the pyramid and opens a music video in the theater. Real events, real components. */
+(function(){
+  if(!/[?&]demo\b/.test(location.search) || !/[?&]go\b/.test(location.search)) return;
+  var st=document.createElement('style'); st.textContent='*{cursor:none!important}html{scroll-behavior:auto!important}#dcur{position:fixed;left:0;top:0;z-index:100000;pointer-events:none;width:26px;height:38px;transform:translate(-100px,-100px);transition:opacity .5s}#dcur svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}.dring{position:fixed;z-index:99999;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(40,40,40,.55);animation:dring .55s ease-out forwards}@keyframes dring{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}';
+  document.head.appendChild(st);
+  var cur=document.createElement('div'); cur.id='dcur'; cur.innerHTML='<svg width="26" height="38" viewBox="0 0 13 19"><path d="M1 1v15l3.6-3.4 2.6 5.6 2.2-1-2.6-5.4H12z" fill="#111" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+  var cx=innerWidth*0.82, cy=innerHeight*0.8;
+  var put=function(x,y){cx=x;cy=y;cur.style.transform='translate('+(x-2)+'px,'+(y-2)+'px)';};
+  var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var move=function(x,y,dur,cb){var x0=cx,y0=cy;return new Promise(function(r){var t0=performance.now();(function f(n){var t=Math.min(1,(n-t0)/dur),e=ease(t);put(x0+(x-x0)*e,y0+(y-y0)*e);if(cb)cb(cx,cy);t<1?requestAnimationFrame(f):r();})(t0);});};
+  var ev=function(type,target,x,y,btns){target.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,composed:true,clientX:x,clientY:y,pointerId:7,pointerType:'mouse',isPrimary:true,button:0,buttons:btns}));};
+  var ring=function(x,y){var r=document.createElement('div');r.className='dring';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(function(){r.remove()},600);};
+  var tap=function(x,y){var t=document.elementFromPoint(x,y)||document.body;ring(x,y);ev('pointerdown',t,x,y,1);return wait(90).then(function(){ev('pointerup',t,x,y,0);t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:x,clientY:y}));});};
+  var center=function(el){var b=el.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2];};
+  var frontFace=function(){var o=document.getElementById('orb').getBoundingClientRect(),mx=o.left+o.width/2,my=o.top+o.height/2,best=null,bd=1e9;document.querySelectorAll('#orb .face').forEach(function(f){var c=center(f),d=Math.hypot(c[0]-mx,c[1]-my)-parseFloat(getComputedStyle(f).opacity)*400;if(d<bd){bd=d;best=c;}});return best;};
+  var pyrPoint=function(){var p=document.getElementById('pyr').getBoundingClientRect();for(var gy=0.75;gy>0.3;gy-=0.05)for(var gx=0.5,k=0;k<7;k++,gx=0.5+(k%2?1:-1)*Math.ceil(k/2)*0.06){var x=p.left+p.width*gx,y=p.top+p.height*gy,el=document.elementFromPoint(x,y);if(el&&el.closest&&el.closest('.vface')&&el.closest('#pyr'))return [x,y];}return [p.left+p.width/2,p.top+p.height*0.6];};
+  var scrollToY=function(to,dur){var from=scrollY;return new Promise(function(r){var t0=performance.now();(function f(n){var t=Math.min(1,(n-t0)/dur);scrollTo(0,from+(to-from)*ease(t));t<1?requestAnimationFrame(f):r();})(t0);});};
+  var run=async function(){
+    document.body.appendChild(cur); put(cx,cy);
+    await wait(1600);
+    // 1. click a photo on the orb
+    var f=frontFace(); await move(f[0],f[1],1100); await wait(150); f=frontFace(); await move(f[0],f[1],180); await tap(cx,cy);
+    await wait(1700);
+    // 2. swipe through three photos
+    var lb=document.getElementById('lb'), fr=lb.querySelector('.lb-frame');
+    for(var i=0;i<3;i++){
+      var c=center(fr); await move(c[0]+90,c[1],600); ev('pointerdown',fr,cx,cy,1);
+      var sx=cx; await move(sx-260,cy,520,function(x,y){ev('pointermove',lb,x,y,1);});
+      ev('pointerup',lb,cx,cy,0); await wait(1500);
+    }
+    // 3. close the photo
+    var cl=lb.querySelector('.close'), cc=center(cl); await move(cc[0],cc[1],800); ring(cx,cy); cl.click(); await wait(900);
+    // 4. scroll down to the pyramid
+    var p=document.getElementById('pyr').getBoundingClientRect(); await scrollToY(scrollY+p.top-(innerHeight-p.height)/2,2800);
+    await wait(2600);
+    // 5. open the music video theater
+    var q=pyrPoint(); await move(q[0],q[1],1000); q=pyrPoint(); await move(q[0],q[1],160); await tap(cx,cy);
+    await wait(1200); cur.style.opacity='0';
+  };
+  var check=function(){ document.getElementById('cover2')||document.getElementById('cover') ? setTimeout(check,100) : run(); };
+  addEventListener('load',function(){ setTimeout(check,300); });
 })();
 </script>
 </body>
