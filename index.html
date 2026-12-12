@@ -433,6 +433,66 @@
 (function () {
   // Shown on every page load (switching JP/EN does not reload the page, so it never replays then)
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Rotate the cover on each visit: 1st brush wipe, 2nd the site's orb, 3rd the site's pyramid, then repeat
+  var story = /[?&]story\b/.test(location.search), coverN = 0;
+  try { coverN = parseInt(localStorage.getItem('coverN') || '0', 10) || 0; } catch (e) {}
+  var coverV = story ? 0 : coverN % 3;
+  if (!story) { try { localStorage.setItem('coverN', String(coverN + 1)); } catch (e) {} }
+  if (coverV !== 0) {
+    var kind = coverV === 1 ? 'orb' : 'pyr';
+    var st = document.createElement('style');
+    st.textContent = '#cover2{position:fixed;inset:0;z-index:300;background:#fff;display:flex;align-items:center;justify-content:center;transition:background-color .9s ease;cursor:pointer}'
+      + '#cover2 .c2-stage{width:' + (kind === 'orb' ? 'min(84vw,66vh,720px)' : 'min(92vw,74vh,760px)') + ';margin-top:-6vh}'
+      + '#cover2 .c2-stage > *{width:100%!important;max-width:none!important;margin:0!important}'
+      + '#cover2 .c2-text{position:absolute;left:clamp(24px,6vw,90px);bottom:clamp(48px,9vh,110px);color:var(--ink,#1c1c1c);opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}'
+      + '#cover2.in .c2-text{opacity:1;transform:none}'
+      + '#cover2 .cv-skip{color:var(--ink,#1c1c1c);border-color:rgba(0,0,0,.3)}'
+      + '#cover2.open{background-color:rgba(255,255,255,0);pointer-events:none}'
+      + '#cover2.open .c2-text,#cover2.open .cv-skip{opacity:0;transition:opacity .35s ease}';
+    document.head.appendChild(st);
+    var c2 = document.createElement('div'); c2.id = 'cover2'; c2.setAttribute('aria-hidden', 'true');
+    c2.innerHTML = '<div class="c2-stage"></div><div class="c2-text"><div class="cv-name">SATOMI IIDA</div><div class="cv-role">Hair &amp; Makeup Artist</div><div class="cv-ja">飯田さとみ</div></div><button class="cv-skip" type="button">Skip</button>';
+    document.body.insertBefore(c2, document.body.firstChild);
+    var root2 = document.documentElement; root2.style.overflow = 'hidden';
+    var el = null, ph = null, done2 = false, timer = 0, started = 0;
+    var spin = function (v) { if (kind === 'orb') window.__spin = v; else window.__pspin = v; };
+    var putBack = function () {
+      if (el && ph && ph.parentNode) { el.style.cssText = ''; ph.parentNode.replaceChild(el, ph); dispatchEvent(new Event('resize')); }
+      spin(0); c2.remove(); root2.style.overflow = '';
+    };
+    var open = function (fast) {
+      if (done2) return; done2 = true; clearTimeout(timer);
+      if (!el) { putBack(); return; }
+      c2.classList.add('open'); spin(kind === 'orb' ? 1.6 : 1.4);
+      var a = el.getBoundingClientRect(), dur = fast ? 450 : 1100;
+      el.style.transition = 'transform ' + dur + 'ms cubic-bezier(.65,0,.25,1), opacity ' + dur + 'ms ease';
+      if (kind === 'orb') {
+        var b = ph.getBoundingClientRect(), s = b.width / a.width;
+        el.style.transformOrigin = '0 0';
+        el.style.transform = 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + s + ')';
+      } else {
+        el.style.transform = 'scale(1.7)'; el.style.opacity = '0';
+      }
+      setTimeout(putBack, dur + 40);
+    };
+    var go = function () {
+      el = document.getElementById(kind);
+      if (!el) { open(true); return; }
+      ph = document.createElement('div'); ph.className = el.className; ph.setAttribute('aria-hidden', 'true');
+      el.parentNode.replaceChild(ph, el);
+      c2.querySelector('.c2-stage').appendChild(el);
+      dispatchEvent(new Event('resize'));
+      requestAnimationFrame(function () { c2.classList.add('in'); });
+      // spin fast, then ease down to the normal speed
+      started = performance.now();
+      (function ramp(now) { if (done2) return; var t = Math.min(1, (now - started) / 2600); spin(1 + 11 * Math.pow(1 - t, 2)); if (t < 1) requestAnimationFrame(ramp); })(started);
+      timer = setTimeout(function () { open(false); }, 3000);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    c2.addEventListener('click', function () { open(true); });
+    addEventListener('keydown', function () { open(true); }, { once: true });
+    return;
+  }
   var SRC = 'images/iida-satomi-hairmake-beauty-01.jpg', IW = 1179, IH = 1569, FX = 0.5, FY = 0.38;
   var W = innerWidth, H = innerHeight, DPR = Math.min(window.devicePixelRatio || 1, 2);
   var c = document.createElement('div'); c.id = 'cover'; c.setAttribute('aria-hidden', 'true');
@@ -1010,7 +1070,7 @@
     const tick = () => {
       if (!dragging) {
         if (Math.abs(vx) + Math.abs(vy) > 0.02) { turn(vx, vy); vx *= 0.95; vy *= 0.95; }
-        else if (!still && performance.now() - idleAt > 2500) turn(1.11, 0);
+        else if (!still && performance.now() - idleAt > 2500) turn(1.11 * (window.__spin || 1), 0);
       }
       render();
       requestAnimationFrame(tick);
@@ -1125,10 +1185,10 @@
 
     const tick = () => {
       const now = performance.now();
-      if (!pdrag) { if (Math.abs(pvx) + Math.abs(pvy) > 0.02) { pturn(pvx, pvy); pvx *= 0.95; pvy *= 0.95; } else if (!still && pseen && now - pidle > 2500) { steer(now);
+      if (!pdrag) { if (Math.abs(pvx) + Math.abs(pvy) > 0.02) { pturn(pvx, pvy); pvx *= 0.95; pvy *= 0.95; } else if (!still && (window.__pspin || (pseen && now - pidle > 2500))) { steer(now);
         // keep the apex pointing up; if it does flip, move twice as fast and right itself sooner
         const u = prot.transformPoint(new DOMPoint(0, -1, 0, 0)), flip = u.y > 0.2, sp = flip ? 2 : 1, kk = flip ? 4 : 2;
-        pturn(adx * sp, ady * sp);
+        const ps = window.__pspin || 1; pturn(adx * sp * ps, ady * sp * ps);
         prot = new DOMMatrix().rotateAxisAngleSelf(0, 0, 1, -u.x * kk).rotateAxisAngleSelf(1, 0, 0, (u.z - ptilt(now)) * kk).multiply(prot); } }
       pb.style.transform = prot.toString();
       if (++pframe % 12 === 0) pickLive(now);
