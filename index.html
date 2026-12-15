@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script src="/data/content.js"></script>
 <script>/* YouTube: no captions in any embedded player */(function(){var RX=/youtube(-nocookie)?\.com\/embed\//,fix=function(u){try{if(!RX.test(u))return u;var x=new URL(u,location.href),p=x.searchParams;p.set('cc_load_policy','0');p.set('iv_load_policy','3');p.set('enablejsapi','1');if(!p.has('origin'))p.set('origin',location.origin);return x.toString()}catch(e){return u}};var d=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'src');if(d&&d.set)Object.defineProperty(HTMLIFrameElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){d.set.call(this,fix(String(v)))}});var M=['{"event":"command","func":"unloadModule","args":["captions"]}','{"event":"command","func":"unloadModule","args":["cc"]}','{"event":"command","func":"setOption","args":["captions","track",{}]}'],off=function(w){if(!w)return;M.forEach(function(m){try{w.postMessage(m,'*')}catch(e){}})},hook=function(f){if(f._ccx)return;f._ccx=1;f.addEventListener('load',function(){try{f.contentWindow.postMessage('{"event":"listening","id":"ccx","channel":"widget"}','*')}catch(e){}[500,1200,2500,4500,8000,12000].forEach(function(t){setTimeout(function(){off(f.contentWindow)},t)})})};new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;var l=n.tagName==='IFRAME'?[n]:n.querySelectorAll('iframe');[].forEach.call(l,function(f){var s=f.getAttribute('src')||'';if(!RX.test(s))return;var g=fix(s);if(g!==s)f.setAttribute('src',g);hook(f)})})})}).observe(document.documentElement,{childList:true,subtree:true});var last=new WeakMap();addEventListener('message',function(e){if(!/youtube/.test(e.origin)||!e.source)return;try{var o=typeof e.data==='string'?JSON.parse(e.data):e.data;if(!o)return;if(o.event==='onApiChange'||o.event==='onReady'||(o.info&&o.info.playerState===1)){var t=Date.now();if(t-(last.get(e.source)||0)<800)return;last.set(e.source,t);off(e.source)}}catch(_){}})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>飯田さとみ（いいださとみ）| ヘアメイク 東京・フリーランスのヘアメイクアーティスト | Satomi Iida</title>
@@ -134,6 +135,15 @@
   .cols ul{list-style:none;font-size:14px;line-height:2;color:#333}
 
   /* About */
+  .news{padding:clamp(48px,7vw,100px) var(--pad);border-top:1px solid var(--line,#d9d9d9)}
+  .news[hidden]{display:none}
+  .news-in{max-width:760px;margin:0 auto}
+  .news h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);text-transform:uppercase;margin:0 0 20px}
+  .news-row{display:flex;gap:22px;align-items:baseline;padding:14px 0;border-bottom:1px solid #eee;font-size:14.5px}
+  .news-row time{font-family:var(--serif);letter-spacing:.06em;color:#6b6b6b;white-space:nowrap}
+  .news-row:hover span{opacity:.6}
+  .news-more{margin:22px 0 0;text-align:right;font-size:12px}
+  @media (max-width:760px){.news-row{flex-direction:column;gap:2px}}
   .about{display:grid;grid-template-columns:minmax(0,600px) auto;justify-content:center;align-items:center;column-gap:clamp(28px,3vw,44px)}
   .about .txt{padding:clamp(48px,7vw,110px) 0 clamp(48px,7vw,110px) var(--pad)}
   .about h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);text-transform:uppercase}
@@ -717,6 +727,15 @@
     </div>
   </section>
 
+  <!-- News (hidden until the first news item is added in /admin/) -->
+  <section class="news" id="news" hidden>
+    <div class="news-in">
+      <h2 class="reveal">News</h2>
+      <div id="news-latest" class="reveal"></div>
+      <p class="news-more reveal"><a class="caps u" id="news-all" href="/news/"><span class="l-ja">お知らせ一覧</span><span class="l-en">All news</span></a></p>
+    </div>
+  </section>
+
   <!-- About -->
   <section class="about" id="about">
     <div class="txt reveal">
@@ -781,6 +800,7 @@
   </nav>
   <div>© <span id="yr">2026</span> 飯田さとみ Satomi Iida<a class="site-credit" href="https://silverfoxpro.com/jap/" target="_blank" rel="noopener">Website designed &amp; developed by Silver Fox Production ATL, Inc.</a></div>
 </footer>
+<script src="/assets/site-data.js"></script>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
   <button class="close caps" aria-label="Close">Close ✕</button>
@@ -1032,7 +1052,7 @@
 
   // Editorial orb: a faceted ball of photos you can roll
   (() => {
-    const PICS = [{"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-1.jpg", "alt": "Fashion shoot hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-3.jpg", "alt": "Fashion portrait with hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-4.jpg", "alt": "Fashion editorial, hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-2.jpg", "alt": "Model portrait, hair and makeup by Satomi Iida"}, {"src": "images/iida-satomi-hairmake-fashion-portrait-01.jpg", "alt": "ヘアメイク 飯田さとみ｜ファッションポートレート撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-editorial-01.jpg", "alt": "ヘアメイク 飯田さとみ｜エディトリアル（雑誌）撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-beauty-02.jpg", "alt": "ヘアメイク 飯田さとみ｜ビューティー撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-beauty-01.jpg", "alt": "ヘアメイク 飯田さとみ｜ビューティーポートレート撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-fashion-portrait-02.jpg", "alt": "ヘアメイク 飯田さとみ｜ファッションポートレートのヘアメイク"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-01.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 1"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-02.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 2"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-03.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 3"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-04.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 4"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-05.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 5"}];
+    const PICS = (window.SITE_DATA && SITE_DATA.photos && SITE_DATA.photos.length) ? SITE_DATA.photos.map(p => ({ src: p.src, alt: 'ヘアメイク 飯田さとみ｜' + p.ja })) : [{"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-1.jpg", "alt": "Fashion shoot hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-3.jpg", "alt": "Fashion portrait with hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-4.jpg", "alt": "Fashion editorial, hair and makeup by Satomi Iida"}, {"src": "https://silverfoxpro.com/wp-content/uploads/2022/02/iida-2.jpg", "alt": "Model portrait, hair and makeup by Satomi Iida"}, {"src": "images/iida-satomi-hairmake-fashion-portrait-01.jpg", "alt": "ヘアメイク 飯田さとみ｜ファッションポートレート撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-editorial-01.jpg", "alt": "ヘアメイク 飯田さとみ｜エディトリアル（雑誌）撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-beauty-02.jpg", "alt": "ヘアメイク 飯田さとみ｜ビューティー撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-beauty-01.jpg", "alt": "ヘアメイク 飯田さとみ｜ビューティーポートレート撮影のヘアメイク"}, {"src": "images/iida-satomi-hairmake-fashion-portrait-02.jpg", "alt": "ヘアメイク 飯田さとみ｜ファッションポートレートのヘアメイク"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-01.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 1"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-02.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 2"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-03.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 3"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-04.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 4"}, {"src": "images/iida-satomi-hairmake-golf-apparel-ad-05.jpg", "alt": "ヘアメイク 飯田さとみ｜ゴルフウェア ブランド広告撮影のヘアメイク 5"}];
     const orb = document.getElementById('orb'), ball = document.getElementById('ball'), count = document.getElementById('orb-count');
     const RINGS = [[-90, 1], [-45, 6], [0, 8], [45, 6], [90, 1]];
     const faces = [];
@@ -1131,9 +1151,10 @@
   // Video shapes: music videos on a pyramid, commercials on a three-sided billboard
   (() => {
     const thumb = id => 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-    const MV = ['BSrQBW4zAo8', 'Lo8lo-WswYQ', 'df_7ABanC1o', 'o0U_YcL3lZg', 'JSM261gzAxU'].map((v, i) => ({ video: v, src: thumb(v), alt: 'Music video ' + (i + 1) + ', hair and makeup by Satomi Iida', dataset: {} }));
-    [['AislE', 'ユアヒロイン'], ['Kylie', 'SATURDAY feat. CaTEye'], ['AislE', 'Category'], ['n.SSign', 'NEW STAR'], ['AislE', 'ただいる']].forEach(([artist, song], i) => { MV[i].artist = artist; MV[i].song = song; MV[i].alt = artist + ' "' + song + '" music video, hair and makeup by Satomi Iida'; });
-    const CM = ['1vuD1j3YTRk', 'W2rTQXZ_vak', 'AgbpQeyN5MM'].map((v, i) => ({ video: v, src: thumb(v), alt: 'TV commercial ' + (i + 1) + ', hair and makeup by Satomi Iida', dataset: {} }));
+    const MVD = (window.SITE_DATA && SITE_DATA.mv && SITE_DATA.mv.length >= 5) ? SITE_DATA.mv.slice(0, 5) : [{ id: 'BSrQBW4zAo8', artist: 'AislE', song: 'ユアヒロイン' }, { id: 'Lo8lo-WswYQ', artist: 'Kylie', song: 'SATURDAY feat. CaTEye' }, { id: 'df_7ABanC1o', artist: 'AislE', song: 'Category' }, { id: 'o0U_YcL3lZg', artist: 'n.SSign', song: 'NEW STAR' }, { id: 'JSM261gzAxU', artist: 'AislE', song: 'ただいる' }];
+    const MV = MVD.map(m => ({ video: m.id, src: thumb(m.id), artist: m.artist, song: m.song, alt: m.artist + ' "' + m.song + '" music video, hair and makeup by Satomi Iida', dataset: {} }));
+    const CMD = (window.SITE_DATA && SITE_DATA.cm && SITE_DATA.cm.length >= 3) ? SITE_DATA.cm.slice(0, 3) : [{ id: '1vuD1j3YTRk' }, { id: 'W2rTQXZ_vak' }, { id: 'AgbpQeyN5MM' }];
+    const CM = CMD.map((c, i) => ({ video: c.id, src: thumb(c.id), alt: 'TV commercial ' + (i + 1) + ', hair and makeup by Satomi Iida', dataset: {} }));
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const open = (items, i) => { set = items; show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; };
     const face = (parent, it, cls) => { const el = document.createElement('div'); el.className = 'vface' + (cls ? ' ' + cls : ''); el.innerHTML = '<div class="vbox"><img draggable="false" alt="' + it.alt + '" src="' + it.src + '"><span class="play"></span></div>'; parent.appendChild(el); return el; };
@@ -1497,8 +1518,9 @@
 <script>
 (() => {
   const tri = document.getElementById('tri'); if (!tri) return;
-  const IDS = ['1vuD1j3YTRk', 'W2rTQXZ_vak', 'AgbpQeyN5MM'], N = IDS.length;
-  const TITLES = [
+  const CMX = (window.SITE_DATA && SITE_DATA.cm && SITE_DATA.cm.length >= 3) ? SITE_DATA.cm.slice(0, 3) : null;
+  const IDS = CMX ? CMX.map(c => c.id) : ['1vuD1j3YTRk', 'W2rTQXZ_vak', 'AgbpQeyN5MM'], N = IDS.length;
+  const TITLES = CMX ? CMX.map(c => [c.brand_ja + '\n「' + c.title_ja + '」', (c.brand_en || c.brand_ja) + '\n"' + (c.title_en || c.title_ja) + '"']) : [
     ['パナソニック ホームズ\n「私たちの約束」', 'Panasonic Homes\n"Our Promise"'],
     ['日立ソリューションズ CM\n「協創の未来① SXはどこ？篇」', 'Hitachi Solutions\n"Co-Creating the Future 1: Where’s SX?"'],
     ['日立ソリューションズ CM\n「協創の未来② 未来いいじゃん！篇」', 'Hitachi Solutions\n"Co-Creating the Future 2: The Future Looks Good!"']
