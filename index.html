@@ -444,6 +444,28 @@
   .contact .alt{margin-top:22px}
   .cform .form-msg:empty{display:none}
   .cform .send .btn{border-radius:999px;padding:10px 36px}
+
+  /* footer wrap + mobile contact */
+  footer nav{flex-wrap:wrap;row-gap:10px}
+  footer nav a{white-space:nowrap}
+  @media (max-width:700px){
+    footer{flex-direction:column;align-items:flex-start;gap:14px;padding:28px var(--pad)}
+    footer nav{gap:10px 18px}
+    footer .site-credit{display:block;text-align:left;margin-top:6px}
+  }
+  @media (max-width:560px){
+    .contact{padding:40px var(--pad) 44px}
+    .contact p{margin:8px auto 18px}
+    .cform{grid-template-columns:1fr 1fr;gap:10px}
+    .cform > div:has(#f-email){grid-column:1/-1}
+    .cform > div:has(#f-date){grid-column:auto}
+    .cform label{font-size:10.5px;letter-spacing:.04em;margin-bottom:4px}
+    .cform input,.cform select,.cform textarea{font-size:16px;padding:8px 10px}
+    .cform input::placeholder{font-size:13px}
+    .cform select{padding-right:26px;background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%}
+    .cform textarea{min-height:96px}
+    .contact .alt{margin-top:16px}
+  }
 </style>
 <script>(function(){var l='ja';try{l=localStorage.getItem('lang')==='en'?'en':'ja'}catch(e){}try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ja'){l=q;localStorage.setItem('lang',l)}}catch(e){}document.documentElement.lang=l})();window.wheelNav=function(el,isOpen,go){var acc=0,lock=0;el.addEventListener('wheel',function(e){if(!isOpen())return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=performance.now();if(now<lock){acc=0;return;}acc+=e.deltaX;if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0;lock=now+650;}},{passive:false});};window.T=function(j,e){return document.documentElement.lang==='en'?e:j};</script>
 <!-- Google Analytics 4 -->
