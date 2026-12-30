@@ -431,7 +431,20 @@
   /* one font for English (Questrial), one for Japanese (Zen Kaku Gothic New) */
   .bar .btn{border:1px solid var(--ink)!important;border-radius:999px!important;background:var(--ink);color:#fff!important;padding:8px 20px 7px!important;line-height:1.2;letter-spacing:.16em;font-size:11px}
   .bar .btn:hover{background:transparent;color:var(--ink)!important}
-null</style>
+
+  /* compact contact */
+  .contact{padding:clamp(48px,6vw,80px) var(--pad)}
+  .contact h2{font-size:clamp(22px,2.4vw,30px)}
+  .contact p{margin:10px auto 26px;font-size:13px}
+  .cform{max-width:600px;gap:14px 16px}
+  .cform label{font-size:11px;margin-bottom:5px}
+  .cform input,.cform select,.cform textarea{font-size:14px;padding:9px 12px}
+  .cform textarea{min-height:110px}
+  .cform .send{margin-top:4px}
+  .contact .alt{margin-top:22px}
+  .cform .form-msg:empty{display:none}
+  .cform .send .btn{border-radius:999px;padding:10px 36px}
+</style>
 <script>(function(){var l='ja';try{l=localStorage.getItem('lang')==='en'?'en':'ja'}catch(e){}try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ja'){l=q;localStorage.setItem('lang',l)}}catch(e){}document.documentElement.lang=l})();window.wheelNav=function(el,isOpen,go){var acc=0,lock=0;el.addEventListener('wheel',function(e){if(!isOpen())return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=performance.now();if(now<lock){acc=0;return;}acc+=e.deltaX;if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0;lock=now+650;}},{passive:false});};window.T=function(j,e){return document.documentElement.lang==='en'?e:j};</script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E66RFQWE70"></script>
