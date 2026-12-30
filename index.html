@@ -51,12 +51,12 @@
 <meta name="twitter:image" content="https://satomi-iida.com/images/og-profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Questrial&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#1c1c1c; --muted:#6b6b6b; --line:#d9d9d9; --bg:#ffffff; --soft:#f6f5f3;
-    --serif:"Cormorant Garamond", "Times New Roman", serif;
-    --sans:"Questrial", "Helvetica Neue", Arial, sans-serif;
+    --serif:"Questrial","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    --sans:"Questrial","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
     --pad:clamp(20px,4vw,48px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -406,7 +406,7 @@
   .vlabel b{font-family:var(--serif);font-weight:500;font-size:var(--fs);letter-spacing:.08em;line-height:1.1;white-space:nowrap}
   .vlabel i{font-style:normal;font-family:var(--sans);font-size:calc(var(--fs) * .5);letter-spacing:.14em;margin-top:.5em;line-height:1.2;white-space:nowrap;text-transform:uppercase}
   .th-cap .th-title{color:#c9c9cf;text-transform:none;letter-spacing:.12em}
-  .side p.how{font-size:12.5px;color:var(--muted);letter-spacing:.03em;padding-left:12px;border-left:1px solid var(--line)}
+  .side p.how{font-size:12.5px;color:var(--muted);letter-spacing:.03em}
   .vlabel b{font-size:calc(var(--fs) * 1.2)}
   /* Cover: a photo with her name, wiped away by a makeup-brush stroke */
   #cover{position:fixed;inset:0;z-index:300;cursor:pointer}
@@ -427,6 +427,10 @@
   .sw-hint{margin-top:10px;font-size:10px;letter-spacing:.14em;color:var(--muted);opacity:.85}
   .subwy{cursor:grab}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* one font for English (Questrial), one for Japanese (Zen Kaku Gothic New) */
+  .bar .btn{border:1px solid var(--ink)!important;border-radius:999px!important;background:var(--ink);color:#fff!important;padding:8px 20px 7px!important;line-height:1.2;letter-spacing:.16em;font-size:11px}
+  .bar .btn:hover{background:transparent;color:var(--ink)!important}
 </style>
 <script>(function(){var l='ja';try{l=localStorage.getItem('lang')==='en'?'en':'ja'}catch(e){}try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ja'){l=q;localStorage.setItem('lang',l)}}catch(e){}document.documentElement.lang=l})();window.wheelNav=function(el,isOpen,go){var acc=0,lock=0;el.addEventListener('wheel',function(e){if(!isOpen())return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=performance.now();if(now<lock){acc=0;return;}acc+=e.deltaX;if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0;lock=now+650;}},{passive:false});};window.T=function(j,e){return document.documentElement.lang==='en'?e:j};</script>
 <!-- Google Analytics 4 -->
@@ -596,7 +600,7 @@
       <a class="caps" href="#portfolio">Portfolio</a>
       <a class="caps" href="#training">Training</a>
       <a class="caps" href="#credits">Credits</a>
-      <a class="caps" href="#about">About</a>
+      <a class="caps" href="#about">Profile</a>
       <a class="ig" href="https://www.instagram.com/______iis/" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
       </a>
@@ -624,13 +628,7 @@
       <div class="role l-ja">フリーランス ヘアメイク／ヘアメイクアーティスト</div>
       <div class="en">Satomi Iida<span class="l-en"><br>Freelance Hair &amp; Makeup Artist</span></div>
       <div class="ja"><span class="l-ja">東京を拠点に広告・CM・雑誌の撮影ヘアメイクで活動　海外案件にも対応</span><span class="l-en">Based in Tokyo, available worldwide</span></div>
-      <div class="cats" id="portfolio">
-        <a class="u" href="#editorial">Fashion &amp; Editorial</a>
-        <a class="u" href="#commercial">Commercial &amp; Advertising</a>
-        <a class="u" href="#mv">Music Videos</a>
-        <a class="u" href="#cm">TV Commercials</a>
-        <a class="u" href="#training">Training</a>
-      </div>
+      <span id="portfolio"></span>
     </div>
   </section>
 
@@ -721,7 +719,7 @@
   <!-- About -->
   <section class="about" id="about">
     <div class="txt reveal">
-      <h2>About</h2>
+      <h2><span class="l-ja">飯田さとみ</span><span class="l-en">Satomi Iida</span></h2>
       <p class="jp l-ja">飯田さとみ（いいださとみ）は、東京を拠点に、広告・CM・テレビ・ファッション・音楽・エディトリアルの現場で活動するフリーランスのヘアメイクアーティスト（メイクアップアーティスト）です。大型の広告キャンペーンやテレビ番組から、アーティスト、俳優、アスリート、企業の撮影まで幅広く担当しています。大規模な撮影では、ヘアメイクチームの手配にも対応します。ファッションショーのヘアメイクや、企業向けのヘアメイク研修・講習も行っています。海外案件・海外撮影のご依頼も承ります。</p>
       <p class="l-en">Satomi Iida is a freelance hair and makeup artist based in Tokyo, working across advertising, television, fashion, music and editorial productions.</p>
       <p class="l-en">Her work ranges from major ad campaigns and TV productions to shoots with artists, actors and athletes, as well as corporate shoots. For larger shoots, she can coordinate additional hair and makeup artists. She also works on fashion shows and leads hair and makeup training for companies.</p>
@@ -770,7 +768,7 @@
 <footer>
   <nav>
     <a class="caps" href="#portfolio">Portfolio</a>
-    <a class="caps" href="#about">About</a>
+    <a class="caps" href="#about">Profile</a>
     <a class="caps l-ja" href="/works/commercial/">CM・広告</a><a class="caps l-en" href="/en/works/commercial/">Commercials</a>
     <a class="caps l-ja" href="/works/music-video/">MV</a><a class="caps l-en" href="/en/works/music-video/">Music Videos</a>
     <a class="caps l-ja" href="/works/fashion-editorial/">ファッション</a><a class="caps l-en" href="/en/works/fashion-editorial/">Fashion</a>
