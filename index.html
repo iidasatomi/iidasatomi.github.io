@@ -431,7 +431,7 @@
   /* one font for English (Questrial), one for Japanese (Zen Kaku Gothic New) */
   .bar .btn{border:1px solid var(--ink)!important;border-radius:999px!important;background:var(--ink);color:#fff!important;padding:8px 20px 7px!important;line-height:1.2;letter-spacing:.16em;font-size:11px}
   .bar .btn:hover{background:transparent;color:var(--ink)!important}
-</style>
+null</style>
 <script>(function(){var l='ja';try{l=localStorage.getItem('lang')==='en'?'en':'ja'}catch(e){}try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ja'){l=q;localStorage.setItem('lang',l)}}catch(e){}document.documentElement.lang=l})();window.wheelNav=function(el,isOpen,go){var acc=0,lock=0;el.addEventListener('wheel',function(e){if(!isOpen())return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=performance.now();if(now<lock){acc=0;return;}acc+=e.deltaX;if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0;lock=now+650;}},{passive:false});};window.T=function(j,e){return document.documentElement.lang==='en'?e:j};</script>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E66RFQWE70"></script>
