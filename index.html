@@ -466,6 +466,19 @@
     .cform textarea{min-height:96px}
     .contact .alt{margin-top:16px}
   }
+
+  /* contact button always in the fixed bar, smaller send button */
+  .bar .m-cta{display:none!important}
+  @media (max-width:900px){
+    .bar .m-cta{display:inline-block!important}
+    nav.main .btn{display:none!important}
+    .bar{gap:14px}
+  }
+  @media (max-width:420px){
+    .bar .m-cta{padding:6px 13px 5px!important;font-size:10px;letter-spacing:.12em}
+    .bar{gap:12px}
+  }
+  .cform .send .btn{padding:6px 22px;font-size:11px;letter-spacing:.14em}
 </style>
 <script>(function(){var l='ja';try{l=localStorage.getItem('lang')==='en'?'en':'ja'}catch(e){}try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ja'){l=q;localStorage.setItem('lang',l)}}catch(e){}document.documentElement.lang=l})();window.wheelNav=function(el,isOpen,go){var acc=0,lock=0;el.addEventListener('wheel',function(e){if(!isOpen())return;if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();var now=performance.now();if(now<lock){acc=0;return;}acc+=e.deltaX;if(Math.abs(acc)>40){go(acc>0?1:-1);acc=0;lock=now+650;}},{passive:false});};window.T=function(j,e){return document.documentElement.lang==='en'?e:j};</script>
 <!-- Google Analytics 4 -->
@@ -642,6 +655,7 @@
       <a class="btn caps" href="#contact">Contact</a>
     </nav>
     <div class="lang caps" role="group" aria-label="Language"><button type="button" data-l="ja" aria-pressed="true">JP</button><i>/</i><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    <a class="btn caps m-cta" href="#contact">Contact</a>
     <button class="menu-toggle" aria-label="Menu" aria-controls="nav"><span></span><span></span></button>
   </div>
 </header>
