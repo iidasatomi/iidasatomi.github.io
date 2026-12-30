@@ -182,6 +182,7 @@
   .face img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
   .orb-ui{margin-top:18px;display:flex;gap:28px;color:var(--muted)}
   .orb-ui #orb-count{color:var(--ink)}
+  #orb-count,.th-count,.tv-count,.stvlb-cap .n,.sw-n{display:none!important}
 
   /* Commercial suitcases */
   .stage{position:relative;width:100%;max-width:760px;aspect-ratio:1/0.95;overflow:hidden;cursor:zoom-in;background:#fff url(https://silverfoxpro.com/wp-content/uploads/2026/08/Satomi-Iida-Honda-Prelude.jpg) center top/100% auto no-repeat;perspective:1600px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -615,7 +616,7 @@
         <div class="orb" id="orb" aria-label="Fashion &amp; Editorial gallery. Drag to rotate, tap a photo to enlarge.">
           <div class="ball" id="ball"></div>
         </div>
-        <div class="orb-ui caps"><span id="orb-count">01 / 14</span><span>Fashion &amp; Editorial</span><span class="orb-hint"><span class="l-ja">ドラッグで回す　タップで拡大</span><span class="l-en">Drag to rotate, tap to enlarge</span></span></div>
+        <div class="orb-ui caps"><span id="orb-count" hidden></span><span>Fashion &amp; Editorial</span><span class="orb-hint"><span class="l-ja">ドラッグで回す　タップで拡大</span><span class="l-en">Drag to rotate, tap to enlarge</span></span></div>
       </div>
     </div>
     <div class="hero-text">
@@ -648,7 +649,7 @@
         <div class="stage" id="stage" aria-label="Commercial &amp; Advertising: three suitcases covered in commercial stills. Drag sideways to spin, drag down to tip over, tap a photo to view it on a TV screen.">
           <div class="scene" id="scene"></div>
         </div>
-        <div class="orb-ui caps"><span>17 Projects</span><span>TV Commercials</span><span class="orb-hint"><span class="l-ja">タップで拡大　左右にドラッグで回転・下にドラッグで倒す</span><span class="l-en">Tap to view, drag to spin, pull down to tip over</span></span></div>
+        <div class="orb-ui caps"><span>TV Commercials</span><span class="orb-hint"><span class="l-ja">タップで拡大　左右にドラッグで回転・下にドラッグで倒す</span><span class="l-en">Tap to view, drag to spin, pull down to tip over</span></span></div>
       </div>
     </div>
   </section>
@@ -666,11 +667,11 @@
       <div class="shapes">
         <div class="orb-wrap reveal" id="mv">
           <div class="shape pyr" id="pyr" aria-label="Music videos on a pyramid. Drag to turn, tap a side to play."><div class="ball" id="pyrBall"></div></div>
-          <div class="orb-ui caps"><span>05 Videos</span><span>Music Videos</span><span class="orb-hint"><span class="l-ja">ドラッグで回す　タップで再生</span><span class="l-en">Drag to turn, tap to play</span></span></div>
+          <div class="orb-ui caps"><span>Music Videos</span><span class="orb-hint"><span class="l-ja">ドラッグで回す　タップで再生</span><span class="l-en">Drag to turn, tap to play</span></span></div>
         </div>
         <div class="orb-wrap reveal" id="cm">
           <div class="shape tri" id="tri" aria-label="Commercials on a rotating three-sided billboard. Drag to turn, tap a face to play."><div class="ball" id="triBall"></div></div>
-          <div class="orb-ui caps"><span>03 Videos</span><span>Commercials</span><span class="orb-hint"><span class="l-ja">左右にドラッグ　テレビをタップで再生</span><span class="l-en">Drag sideways to browse, tap a TV to play</span></span></div>
+          <div class="orb-ui caps"><span>Commercials</span><span class="orb-hint"><span class="l-ja">左右にドラッグ　テレビをタップで再生</span><span class="l-en">Drag sideways to browse, tap a TV to play</span></span></div>
         </div>
       </div>
     </div>
