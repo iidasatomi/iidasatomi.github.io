@@ -498,7 +498,7 @@
 <body>
 <script>
 (function () {
-  // Shown on every page load (switching JP/EN does not reload the page, so it never replays then)
+  // Shown once a day per visitor: the first visit each day plays the cover, later visits that day open straight to the page
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Rotate the cover on each visit: 1st brush wipe, 2nd the site's orb, 3rd the site's pyramid, then repeat
   var story = /[?&]story\b/.test(location.search), coverN = 0;
@@ -511,6 +511,12 @@
     gate.textContent = 'SPACE'; document.body.insertBefore(gate, document.body.firstChild); document.documentElement.style.overflow = 'hidden';
     addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); location.replace(location.href + (location.search ? '&' : '?') + 'go=1' + (covers ? '&c=0' : '')); } });
     return;
+  }
+  if (!story && !demo && !covers) {
+    var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), seen = '';
+    try { seen = localStorage.getItem('coverDay') || ''; } catch (e) {}
+    if (seen === today) return;
+    try { localStorage.setItem('coverDay', today); } catch (e) {}
   }
   var coverV = covers ? cIdx % 3 : demo ? (/[?&]demo=2\b/.test(location.search) ? 0 : 1) : story ? 0 : coverN % 3;
   if (!story && !demo && !covers) { try { localStorage.setItem('coverN', String(coverN + 1)); } catch (e) {} }
