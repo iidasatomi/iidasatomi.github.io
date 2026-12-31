@@ -500,7 +500,7 @@
 (function () {
   // Shown once a day per visitor: the first visit each day plays the cover, later visits that day open straight to the page
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // Rotate the cover on each visit: 1st brush wipe, 2nd the site's orb, 3rd the site's pyramid, then repeat
+  // Normal visits always use the brush cover; the orb and pyramid covers remain for the ?covers / ?demo recording links
   var story = /[?&]story\b/.test(location.search), coverN = 0;
   try { coverN = parseInt(localStorage.getItem('coverN') || '0', 10) || 0; } catch (e) {}
   var demo = /[?&]demo\b/.test(location.search), covers = /[?&]covers\b/.test(location.search);
@@ -518,7 +518,7 @@
     if (seen === today) return;
     try { localStorage.setItem('coverDay', today); } catch (e) {}
   }
-  var coverV = covers ? cIdx % 3 : demo ? (/[?&]demo=2\b/.test(location.search) ? 0 : 1) : story ? 0 : coverN % 3;
+  var coverV = covers ? cIdx % 3 : demo ? (/[?&]demo=2\b/.test(location.search) ? 0 : 1) : 0; // normal visits: brush cover only
   if (!story && !demo && !covers) { try { localStorage.setItem('coverN', String(coverN + 1)); } catch (e) {} }
   if (coverV !== 0) {
     var kind = coverV === 1 ? 'orb' : 'pyr';
